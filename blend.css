@@ -1,0 +1,102 @@
+/* Custom blend page styles (custom-blend.html only). Loaded after mb.css and may override it.
+   mb.css already holds what this page shares with the product page (.crumb, .pdp, .info, .buy, .qty, .addbig) and the blend
+   maker's v30 look (.blend purple panel, .bl-row, .bl-opts, .bl-out). This file adds the first view's own pieces and adapts
+   the maker: each note's four options two by two with white photos, the result card's two buttons, and phone layouts.
+   Readability: nothing under 15px, controls 44px or more (primary ones 48px or more), text contrast 4.5:1 or more. */
+
+/* ---------- 1. first view ---------- */
+.crumb [aria-current=page]{padding:0 6px}   /* same spacing as the links beside it */
+/* the photo: their white-background product shot in a white square, as on the product page. It stays in view while the
+   text scrolls, and is never taller than the space under the header, so its bottom is never cut off. */
+.cb-pic{position:sticky;top:calc(var(--headh) + 24px);width:min(100%,calc(100vh - var(--headh) - 48px));aspect-ratio:1;background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden}
+/* fix round 1 (VISUAL-06): the store photo has the bottle almost touching its frame; padding gives it room inside the square */
+.cb-pic img{box-sizing:border-box;width:100%;height:100%;padding:7% 16%;object-fit:contain}
+.cb-price{font:500 24px/1.3 var(--tx);margin-top:16px}
+/* their description: a bulleted list, links underlined like any link in running text */
+.cb-desc ul{margin:20px 0 0;padding:0 0 0 22px;max-width:58ch}
+.cb-desc li{padding-left:4px}
+.cb-desc li+li{margin-top:10px}
+.cb-desc strong{font-weight:600}
+.cb-desc a{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;overflow-wrap:anywhere}
+.cb-desc a:hover{color:var(--moss)}
+/* how it works: a real sequence, so numbered */
+.cb-how{margin-top:34px;padding-top:26px;border-top:1px solid var(--line)}
+.cb-how h2{font-size:26px;letter-spacing:-.015em;line-height:1.15}
+.cb-steps{list-style:none;margin:12px 0 0;padding:0}
+.cb-steps li{display:grid;grid-template-columns:40px minmax(0,1fr);gap:14px;align-items:center;min-height:52px;padding:4px 0}
+.cb-steps .n{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--lav);color:#fff;font-size:17px;font-weight:600;line-height:1}
+/* agreed amount, quantity, add to cart */
+.cb-buy{margin-top:30px;padding-top:26px;border-top:1px solid var(--line)}
+.cb-buy>*{max-width:600px}   /* on tablets the button's label and price stay close together */
+.cb-buy .cb-l{display:block;font-size:19px;font-weight:600}
+/* fix round 1 (RIAND-01): which recipe to make. Two large rows (56px or more). The real radio input covers its whole row
+   (opacity 0), so the row is the target and screen readers get a native radio group; ::before draws the ring and ::after the
+   dot, both with borders, which stay visible in forced-colors mode. The chosen row is tinted; keyboard focus rings the row.
+   The name field shows under the first row while it is chosen; the recipe box (.cb-goes) shows only for the second. */
+.cb-which{margin:24px 0 0;padding:0;border:0;min-width:0}
+.cb-which legend{padding:0;font-size:19px;font-weight:600}
+.cb-opt{position:relative;display:flex;align-items:center;min-height:56px;margin-top:10px;padding:12px 18px 12px 54px;border:1.5px solid rgba(16,35,26,.3);border-radius:16px;background:#fff;font-size:17px;line-height:1.35;cursor:pointer;transition:border-color .2s,background-color .2s}
+.cb-opt:hover{border-color:var(--ink)}
+.cb-opt:has(input:checked){border-color:var(--ink);background:var(--tint)}
+.cb-opt input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.cb-opt::before{content:"";position:absolute;left:18px;top:50%;width:24px;height:24px;margin-top:-12px;border:2px solid var(--ink);border-radius:50%;background:#fff}
+.cb-opt::after{content:"";position:absolute;left:24px;top:50%;width:0;height:0;margin-top:-6px;border:6px solid var(--moss);border-radius:50%;opacity:0}
+.cb-opt:has(input:checked)::after{opacity:1}
+.cb-opt:has(input:focus-visible){outline:2px solid var(--ink);outline-offset:2px;box-shadow:0 0 0 4px #fff}
+.cb-from{margin:12px 0 4px}
+.cb-from label{display:block;font-size:16px;font-weight:500}
+.cb-from .opt{font-weight:400;color:var(--mid)}
+.cb-from input{display:block;width:100%;height:52px;margin-top:6px;padding:0 16px;border:1.5px solid var(--mid);border-radius:14px;background:#fff;color:var(--ink);font:inherit;font-size:17px}
+.cb-which + .buy{margin-top:18px}
+.cb-sel{display:block;width:100%;height:56px;margin-top:10px;padding:0 56px 0 20px;border:1.5px solid var(--mid);border-radius:16px;
+  background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2310231A' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9.5l6 6 6-6'/%3E%3C/svg%3E") right 18px center/22px no-repeat;
+  color:var(--ink);font:inherit;font-size:19px;font-weight:500;-webkit-appearance:none;appearance:none;cursor:pointer}
+.cb-sel:hover{border-color:var(--ink)}
+/* the recipe that goes with the cart line, so nobody adds it without seeing it */
+.cb-goes{margin-top:20px;padding:16px 20px 6px;border-radius:16px;background:var(--tint)}
+.cb-goes-h{font-size:15px;font-weight:600;color:var(--mid)}
+.cb-recipe{margin-top:6px;font-size:16px;line-height:1.55;white-space:pre-line}
+.cb-goes .link{font-size:16px}
+
+/* ---------- 2. the blend maker ---------- */
+/* mb.css gives every .panel overflow:hidden, which turns the panel into the sticky card's scroll container: the card then never
+   sticks and sits (sticky top - panel padding) too low. clip keeps the rounded corners without making a scroll container. */
+.blend.panel{overflow:clip}
+.bl-row h3 span{margin-left:2px}   /* the space before the span is in the markup, so screen readers do not run the words together */
+/* each note's four options, two by two; each the white product photo and the oil's name */
+.blend .bl-opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.blend .bl-opts button{width:100%;height:auto;min-height:62px;padding:7px 16px 7px 7px;font-size:17px;line-height:1.25;text-align:left;white-space:normal}
+.blend .bl-opts button>span:last-child{min-width:0}
+.bl-more{margin-top:30px;padding:16px 20px;border-radius:16px;background:rgba(255,255,255,.1);font-size:17px;max-width:62ch}
+/* the result card: sticky (mb.css) unless taller than the space under the header; blend.js sets .tall.
+   Kept compact so it stays in view beside the rows on a 900px-tall screen at 1100 to 1440. Its height must not change with
+   the recipe, or a click could flip it between sticky and not (a jump): so the smell line always keeps room for two lines. */
+.bl-out{padding:26px 28px 28px}
+.bl-out.tall{position:static}
+.bl-out .flower{width:128px}
+.bl-out h3{margin-top:10px}
+.bl-out .sm{min-height:3.2em;min-height:2lh}
+/* role, oil, drops. The role column is fixed so the oil names line up ("Middle" is 47px at 15px); if a reader's minimum
+   font size makes a role wider, that row's column grows instead of overlapping the name. */
+.bl-out li{display:grid;grid-template-columns:minmax(62px,max-content) minmax(0,1fr) auto;column-gap:12px;align-items:baseline;padding:9px 0}
+.bl-out li .r{font-size:15px;color:var(--mid)}
+.bl-out li b{white-space:nowrap}
+.bl-out .btn{height:auto;min-height:54px;padding:12px 24px;line-height:1.3;text-align:left;white-space:normal}
+#bl-mail{justify-content:center;text-align:center}
+.bl-out .btn+.small{margin-top:10px}
+#bl-goes{min-height:3.1em;min-height:2lh}   /* its two texts (blend.js) both take two lines; this keeps the card's height either way */
+#bl-buy3 .p{flex:none;font-weight:600}
+
+/* ---------- phone and tablet ---------- */
+@media (max-width:1000px){
+  .crumb [aria-current=page]{padding:0}
+  .cb-pic{position:static;width:100%;max-width:560px;margin:0 auto}
+  .cb-how h2{font-size:24px}
+  .blend .bl-opts button{min-height:56px;padding:5px 14px 5px 5px;font-size:17px}
+  .bl-out{padding:22px 20px}
+}
+@media (max-width:600px){
+  .blend .bl-opts{grid-template-columns:minmax(0,1fr)}
+  .bl-out li{grid-template-columns:minmax(52px,max-content) minmax(0,1fr) auto;column-gap:10px}
+  .bl-out .btn{padding:12px 20px}
+}

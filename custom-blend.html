@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Custom Essential Oil Blend, Made to Order | Miracle Botanicals</title>
+<link rel="icon" href="media/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="media/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,400..700,0..100;1,9..144,400..700,0..100&family=Instrument+Sans:wght@400..600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="mb.css">
+<link rel="stylesheet" href="blend.css">
+</head>
+<body data-page="blend">
+<!-- The Custom Blend listing (live: /products/custom-blend). Ask 7: the blend maker lives here now, not on the home page and
+     not in the header or footer. Nothing on the site links to this page; the lead session sends Riand the direct link.
+     In Shopify: a section on the Custom Blend product template. Add to cart posts the variant for the chosen amount with the
+     recipe as line-item properties, so the order arrives with the recipe attached. -->
+<main>
+
+<!-- 1. Buy: the product-page layout. Title, description and amounts are the store's own (custom-blend.json). -->
+<div class="wrap">
+  <nav class="crumb" aria-label="Breadcrumb"><a href="index.html">Home</a> / <a href="https://miraclebotanicals.com/collections/all-essential-oil-blends-miracle-botanicals">Blends</a> / <span aria-current="page">Custom blend</span></nav>
+  <section class="pdp cb" aria-labelledby="cb-h">
+    <div class="cb-pic"><img src="media/pdp/customblend.webp" alt="Essential Oil Custom Blend, amber glass bottle with a Miracle Botanicals Custom Blend label" width="900" height="900"></div>
+    <div class="info">
+      <p class="kind">Made to order in Keaau, Hawaii</p>
+      <h1 id="cb-h">Essential Oil Custom Blend</h1>
+      <p class="cb-price">From $35.00</p>
+      <!-- their description, verbatim from the live listing (do not edit) -->
+      <div class="cb-desc"><ul>
+<li>Create a Custom Blend for specific physical, spiritual or emotional issues.</li>
+<li>Choose from hundreds of essential oils, and utilize the intuitive and practical knowledge experienced aroma alchemists.</li>
+<li>Comes with a customized label.</li>
+<li><strong>Email <a href="mailto:orders@miraclebotanicals.com">orders@miraclebotanicals.com</a> to work out the details of your Custom Blend, before selecting the agreed upon amount to pay (minimum $35).</strong></li>
+</ul></div>
+      <div class="cb-how">
+        <h2>How it works</h2>
+        <ol class="cb-steps" role="list">
+          <li><span class="n">1</span><span><a class="link" href="#plan">Plan your blend below.</a></span></li>
+          <li><span class="n">2</span><span>Email us your recipe. We reply with a price.</span></li>
+          <li><span class="n">3</span><span>Choose the amount we agreed and add it to your cart.</span></li>
+        </ol>
+      </div>
+      <!-- v31 fix round 1 (RIAND-01): most customers who pay here agreed their recipe by email first (their own listing says so),
+           so the order says which recipe to make. "By email" is chosen until the visitor uses the planner; then "the recipe I
+           planned" is chosen for them, and only that choice sends the planner's recipe with the order. In Shopify both are
+           line-item properties: "Recipe" (the planner's recipe, or "Recipe agreed by email") and the optional name or email. -->
+      <div class="cb-buy" id="amount">
+        <label class="cb-l" for="cb-amt">Agreed amount</label>
+        <select id="cb-amt" class="cb-sel" name="amount"><option value="35">$35.00</option></select>
+        <fieldset class="cb-which">
+          <legend>Which recipe should we make?</legend>
+          <label class="cb-opt"><input type="radio" name="cb-which" id="cb-w-email" value="email" checked><span>I agreed my blend with you by email</span></label>
+          <div class="cb-from">
+            <label for="cb-from">Name or email you wrote from <span class="opt">(optional)</span></label>
+            <input id="cb-from" type="text" maxlength="120" autocomplete="off" spellcheck="false">
+          </div>
+          <label class="cb-opt"><input type="radio" name="cb-which" id="cb-w-plan" value="plan"><span>Use the recipe I planned on this page</span></label>
+        </fieldset>
+        <div class="buy">
+          <div class="qty" role="group" aria-label="Quantity"><button type="button" aria-label="One fewer">−</button><span id="cb-q" aria-live="polite">1</span><button type="button" aria-label="One more">+</button></div>
+          <button class="addbig" type="button" id="cb-add"><span>Add to cart</span><span data-price>$35.00</span></button>
+        </div>
+        <div class="cb-goes" hidden>
+          <p class="cb-goes-h">This recipe goes with your order</p>
+          <p class="cb-recipe" id="cb-recipe"></p>
+          <a class="link" href="#plan">Change the recipe</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- 2. Plan your blend: v30's blend maker, moved here. blend.js draws the rows and fills the result card. -->
+<section class="panel blend" id="plan" aria-labelledby="plan-h">
+  <div class="wrap2">
+    <div>
+      <h2 id="plan-h">Plan your blend.</h2>
+      <p class="lede">A blend has three parts. Choose one oil for each and see what the three smell like together. Then send us the recipe.</p>
+      <div id="bl-rows"></div>
+      <p class="bl-more">Want an oil that is not here? Name it in your email. We carry <span id="bl-n">181</span> single essential oils.</p>
+      <p class="care">Essential oils are concentrated. Do not apply them undiluted, keep them away from eyes and out of reach of children, and ask your doctor before use if you are pregnant or have a health condition.</p>
+      <p class="vh" id="bl-say" aria-live="polite"></p>
+    </div>
+    <div class="bl-out">
+      <div class="bl-fl"></div>
+      <h3>Your blend</h3>
+      <p class="sm" id="bl-smell"></p>
+      <ol id="bl-list"></ol>
+      <p class="small">Six drops in a diffuser with water. Scale it up in the same proportions.</p>
+      <a class="btn" id="bl-mail" href="mailto:orders@miraclebotanicals.com?subject=Custom%20blend%20request">Email this recipe to us</a>
+      <p class="small" id="bl-goes">To send this recipe, choose it when you <a href="#amount">add your agreed amount</a>.</p>
+      <button class="btn line" type="button" id="bl-buy3"><span>Or buy the three oils and mix it yourself</span><span class="p"></span></button>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot" id="foot"></footer>
+<script src="mb.js"></script>
+<script src="blend.js"></script>
+</body>
+</html>

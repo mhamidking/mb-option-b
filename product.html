@@ -5,10 +5,13 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <title>Frankincense Sacra Essential Oil, Boswellia sacra, Oman | Miracle Botanicals</title>
+<link rel="icon" href="media/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="media/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,400..700,0..100;1,9..144,400..700,0..100&family=Instrument+Sans:wght@400..600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="mb.css">
+<link rel="stylesheet" href="pdp.css">
 </head>
 <body data-page="product">
 <main>
@@ -17,17 +20,21 @@
 <div class="wrap">
   <nav class="crumb" aria-label="Breadcrumb"><a href="index.html">Home</a> / <a href="index.html#frankincense">Frankincense</a> / Sacra</nav>
   <section class="pdp">
-    <div class="gal">
+    <!-- Gallery (asks 8 and 9): white photos only, no surface and no cut-out. The stage shows the photo for the chosen size
+         (pdp.js swaps it); each thumbnail has a word under it. In Shopify: each size variant has its own image, the thumbnails
+         are the product's media in order, and each caption is that image's alt text. "Oil color" is the store's clear vial photo. -->
+    <div class="gal" id="gallery">
       <div class="thumbs" role="group" aria-label="Product images">
-        <button aria-pressed="true" aria-label="The bottle"><span class="onwall"><span class="bottle"><img src="media/bottles/sacra.webp" alt=""></span></span></button>
-        <button aria-pressed="false" aria-label="Frankincense resin on the bark" data-src="media/mb-resin.webp" style="background-image:url(media/mb-resin-900.webp)"></button>
-        <button aria-pressed="false" aria-label="A Boswellia sacra tree in Oman" data-src="media/mb-boswellia-sacra-tree-2000.webp" style="background-image:url(media/mb-boswellia-sacra-tree-2000.webp)"></button>
-        <button aria-pressed="false" aria-label="Bark of the Boswellia sacra tree" data-src="media/mb-boswellia-sacra-bark-1000.webp" style="background-image:url(media/mb-boswellia-sacra-bark-1000.webp)"></button>
+        <button type="button" aria-pressed="true" data-v="bottle"><span class="tb"><img src="media/pdp/sacra-5ml.webp" alt="" width="900" height="900"></span><span class="tl">Bottle</span></button>
+        <button type="button" aria-pressed="false" data-v="color" data-src="media/pdp/sacra-clear.webp" data-alt="Frankincense Sacra essential oil in a clear glass vial, so you can see the color of the oil" data-cap="What the oil looks like: clear with a yellow tinge, thin."><span class="tb"><img src="media/pdp/sacra-clear.webp" alt="" width="900" height="900"></span><span class="tl">Oil color</span></button>
+        <button type="button" aria-pressed="false" data-v="tree" data-fit="cover" data-src="media/pdp/sacra-tree.webp" data-alt="A Boswellia sacra tree" data-cap="A Boswellia sacra tree"><span class="tb fill"><img src="media/pdp/sacra-tree.webp" alt="" width="900" height="900"></span><span class="tl">The tree</span></button>
+        <button type="button" aria-pressed="false" data-v="resin" data-fit="cover" data-src="media/mb-resin-900.webp" data-alt="Frankincense resin on the bark" data-cap="Frankincense resin on the bark"><span class="tb fill"><img src="media/mb-resin-900.webp" alt="" width="900" height="600"></span><span class="tl">Resin</span></button>
+        <button type="button" aria-pressed="false" data-v="bark" data-fit="cover" data-src="media/mb-boswellia-sacra-bark-1000.webp" data-alt="Bark of the Boswellia sacra tree" data-cap="Bark of the Boswellia sacra tree"><span class="tb fill"><img src="media/mb-boswellia-sacra-bark-1000.webp" alt="" width="983" height="1000"></span><span class="tl">Bark</span></button>
       </div>
-      <div class="onwall stage">
-        <span class="bottle"><img src="media/bottles/sacra-5ml.webp" alt="Frankincense Sacra essential oil, amber glass bottle with the Miracle Botanicals label"></span>
-        <img class="ph" src="media/mb-resin-900.webp" alt="">
-      </div>
+      <figure class="stage">
+        <div class="sbox"><img id="stage-img" src="media/pdp/sacra-5ml.webp" alt="Frankincense Sacra essential oil, 5 ml amber glass bottle with the Miracle Botanicals label" width="900" height="900" fetchpriority="high"></div>
+        <figcaption id="stage-cap" aria-live="polite">5 ml bottle</figcaption>
+      </figure>
     </div>
     <div class="info">
       <p class="kind">Frankincense, one of seven we bottle</p>
@@ -35,19 +42,134 @@
       <p class="latin"><em>Boswellia sacra</em>, Green Hojari, from Oman</p>
       <p class="rate"><span class="stars" aria-hidden="true">★★★★★</span> 5.0 <span class="small">from 23 reviews</span></p>
       <p class="smells">Smells sweet and light at first, then warm and resinous. The frankincense most people picture when they think of incense.</p>
-      <ul class="goodfor" aria-label="What people use it for">
-        <li><b>Meditation and prayer</b>Diffuse while you sit.</li>
-        <li><b>Skin and body care</b>2 to 3 drops in a teaspoon of carrier oil.</li>
-        <li><b>Blending</b>A base note that holds lighter oils together.</li>
-      </ul>
+      <p class="qlinks"><a class="ql" id="ql-video" href="#a-video"><svg class="ql-ic" viewBox="0 0 12 14" aria-hidden="true" focusable="false"><path d="M1 1.2v11.6L11 7z"/></svg>Watch the video</a><a class="ql" id="ql-color" href="#gallery">See what the oil looks like</a></p>
       <div class="row2"><b>Size</b><span>Bigger bottles cost less per ml</span></div>
       <div class="sizes" id="sizes" role="group" aria-label="Size"></div>
       <div class="buy">
-        <div class="qty" role="group" aria-label="Quantity"><button aria-label="One fewer">−</button><span id="q">1</span><button aria-label="One more">+</button></div>
-        <button class="addbig"><span>Add to cart</span><span data-price>$19.97</span></button>
+        <div class="qty" role="group" aria-label="Quantity"><button type="button" aria-label="One fewer">−</button><span id="q" aria-live="polite">1</span><button type="button" aria-label="One more">+</button></div>
+        <button type="button" class="addbig"><span>Add to cart</span><span data-price>$19.97</span></button>
       </div>
       <p class="nudge"></p>
+      <!-- fix round 1 (RIAND-03, VISUAL-01): the three use rows moved here from above Size, so the sizes and Add to cart sit in the
+           first view on a laptop again (v30 had them there). Trust and "About this oil" stay directly below.
+           fix round 2 (RIAND-05) and lead decision 19 Dec (RT2-01): the skin row gave our own dilution dose right above the
+           store's How to use, which says to apply 5 to 15 drops directly. This row, and the need finder's "Skin and body care"
+           tab further down (pdp.js), now point to their How to use instead, so this page gives one answer. Their text is
+           untouched. The home page's general skin line ("Always diluted ...") and the custom blend care note stay until Riand
+           says which advice the site should give. -->
+      <ul class="goodfor" aria-label="What people use it for">
+        <li><b>Meditation and prayer</b>Diffuse while you sit.</li>
+        <li><b>Skin and body care</b><a class="link gf-a" id="gf-use" href="#a-use">See How to use below</a></li>
+        <li><b>Blending</b>A base note that holds lighter oils together.</li>
+      </ul>
       <ul class="trust"><li><b>Free US shipping</b>on orders of $40 or more</li><li><b>Ships in 1 to 2 days</b>from Keaau, Hawaii</li><li><b>45 day returns</b>if it is not right for you</li></ul>
+
+      <!-- About this oil (asks 10 and 11): six native <details>, all closed on load. The words are the store's own, copied
+           exactly from the live listing (_build/v31/sacra-content.json); only the summary labels and link wording are ours.
+           In Shopify each item reads the product's existing custom.* metafields (Description, Benefits, Directions, Recipes,
+           Technical Information). The video item shows only when the product has a video. -->
+      <section class="about" aria-labelledby="about-h">
+        <h2 id="about-h">About this oil</h2>
+        <div class="about-acc">
+          <details id="a-desc">
+            <summary><span class="sl">Description</span><span class="pm" aria-hidden="true"></span></summary>
+            <div class="acc-b">
+              <h3>Frankincense Sacra, the variety described in the Bible</h3>
+              <p>Experience the timeless essence of Frankincense Sacra Essential Oil, sourced from the revered Boswellia Sacra tree, thriving in the ancient lands of Oman, Yemen, and Somalia. Renowned for its purity and potency, Boswellia Sacra from Oman, also known as Green Hojari Frankincense, holds a special place in history as the variety of Frankincense described in the Bible.</p>
+              <p>In aromatherapy, Boswellia Sacra Frankincense Essential Oil offers a myriad of benefits for holistic well-being. Revered for its skin-nourishing properties, it is cherished for skincare routines, promoting radiance and vitality. Additionally, its soothing aroma lends itself to respiratory support, aiding in clearing congestion and promoting clear breathing.</p>
+              <p>Boswellia Sacra Frankincense Essential Oil is also valued for its potential in cancer therapy, with studies suggesting its anti-inflammatory and immune-boosting properties. Moreover, it serves as a powerful tool for emotional and spiritual healing, uplifting the senses and fostering a sense of tranquility and inner peace.</p>
+              <p>For years, there was speculation regarding the relationship between Boswellia Sacra and Boswellia carterii. However, recent chemical analysis has confirmed their distinct identities, showcasing unique compositions and properties. Rest assured, Boswellia Sacra Frankincense Essential Oil stands as a testament to nature's bounty, offering unparalleled purity and therapeutic efficacy.</p>
+              <div class="d-fig">
+                <img class="d-img" src="media/pdp/sacra-tree.webp" alt="Frankincense Sacra Essential Oil (Boswellia Sacra) - Miracle Botanicals Essential Oils" width="900" height="900" loading="lazy" decoding="async">
+                <figure class="pull"><blockquote><p>Elevate your well-being with the essence of Frankincense Sacra Essential Oil, and embrace the profound healing and transformative power of this ancient remedy.</p></blockquote><figcaption>Boswellia Sacra, Oman</figcaption></figure>
+              </div>
+            </div>
+          </details>
+          <details id="a-ben">
+            <summary><span class="sl">Benefits</span><span class="pm" aria-hidden="true"></span></summary>
+            <div class="acc-b">
+              <h3>6 benefits of Frankincense Sacra</h3>
+              <ul class="ben">
+                <li><h4>Skin-Nourishing Radiance</h4><p>Experience the rejuvenating properties of Boswellia Sacra Frankincense Essential Oil for skincare routines that promote radiance and vitality.</p></li>
+                <li><h4>Respiratory Support</h4><p>Clear congestion and promote clear breathing with the soothing aroma of Boswellia Sacra Frankincense Essential Oil, offering respiratory support when you need it most.</p></li>
+                <li><h4>Potential in Cancer Therapy</h4><p>Harness the anti-inflammatory and immune-boosting properties of Boswellia Sacra Frankincense Essential Oil, valued for its potential in cancer therapy according to recent studies.</p></li>
+                <li><h4>Emotional and Spiritual Healing</h4><p>Elevate your senses and foster inner peace with the calming and uplifting aroma of Boswellia Sacra Frankincense Essential Oil, a powerful tool for emotional and spiritual healing.</p></li>
+                <li><h4>Distinct Identity Confirmed</h4><p>Recent chemical analysis confirms the unique composition and properties of Boswellia Sacra, distinguishing it from Boswellia carterii and solidifying its reputation as a prized botanical treasure.</p></li>
+                <li><h4>Experience Nature's Bounty</h4><p>Embrace the profound healing and transformative power of Frankincense Sacra Essential Oil, sourced from the revered Boswellia Sacra tree and crafted with care for your holistic well-being.</p></li>
+              </ul>
+            </div>
+          </details>
+          <details id="a-use">
+            <summary><span class="sl">How to use</span><span class="pm" aria-hidden="true"></span></summary>
+            <div class="acc-b">
+              <h3 class="vh">How to use</h3>
+              <ul class="use">
+                <li><h4>Direct application</h4><p class="tag">On the skin</p><p>We apply this oil directly to our skin in liberal amounts. 5 to 15 drops in the palms, distributed on the underarms, chest, neck, shoulders, or anywhere on the body is very refreshing and enlivening, with a relatively light, attractive aroma.</p></li>
+                <li><h4>Diffuser</h4><p class="tag">In the air</p><p>Frankincense makes the best diffuser oil, especially if you are using a waterless diffuser. It's astringent, so it's easy to distribute into the air and a joy to breathe. Frankincense makes the perfect base for other, more dense or more expensive essential oils in your diffuser. For instance, you can add a few drops of pure rose, agarwood, Inula, or neroli to a base of frankincense. Diffusing is one of our favorite methods because we think it's the most effective way to access the therapeutic benefits of essential oils.</p></li>
+              </ul>
+              <h4 class="bw-h">Blends well with these 20 oils</h4>
+              <ul class="chips"><li>Bergamot</li><li>Cedarwood</li><li>Clary Sage</li><li>Geranium</li><li>Ginger</li><li>Lavender</li><li>Mandarin</li><li>Myrrh</li><li>Neroli</li><li>Roman Chamomile</li><li>Rose</li><li>Rosemary</li><li>Sandalwood</li><li>Scotch Pine</li><li>Vetiver</li><li>Palo Santo</li><li>Agarwood</li><li>Buddhawood</li><li>Mountain Juniper Berry</li><li>Vanilla</li></ul>
+            </div>
+          </details>
+          <details id="a-rec">
+            <summary><span class="sl">Recipes</span><span class="pm" aria-hidden="true"></span></summary>
+            <div class="acc-b">
+              <h3>3 recipes using this oil</h3>
+              <div class="rec">
+                <h4>Simple Psoriasis and Eczema Remedy</h4>
+                <ul class="ing"><li><span class="amt">1 oz.</span> <span class="oil">Rose Hips Seed Oil</span></li><li><span class="amt">8 drops</span> <span class="oil">Bulgarian Lavender Essential Oil</span></li><li><span class="amt">8 drops</span> <span class="oil">Manuka Essential Oil</span></li><li><span class="amt">8 drops</span> <span class="oil">Frankincense Sacra Essential Oil</span></li></ul>
+                <p class="meth"><b>Method.</b> Mix the oils together and apply daily to the affected area until the skin redness subsides and the psoriasis or eczema disappears.</p>
+              </div>
+              <div class="rec">
+                <h4>Fortifying and uplifting blend</h4>
+                <ul class="ing"><li><span class="amt">1 oz.</span> <span class="oil">Pomegranate Essential Oil</span></li><li><span class="amt">4 drops</span> <span class="oil">Cedarwood Essential Oil</span></li><li><span class="amt">4 drops</span> <span class="oil">Grapefruit Essential Oil</span></li><li><span class="amt">4 drops</span> <span class="oil">Frankincense Sacra Essential Oil</span></li></ul>
+                <p class="meth"><b>Method.</b> Mix the essential oils and rub the blend onto your chest and to the back of your neck.</p>
+              </div>
+              <div class="rec">
+                <h4>Easy breathing recipe</h4>
+                <ul class="ing"><li><span class="amt">equal</span> <span class="oil">Black Spruce Essential Oil</span></li><li><span class="amt">equal</span> <span class="oil">Frankincense Sacra Essential Oil</span></li><li><span class="amt">equal</span> <span class="oil">Eucalyptus Globulus Essential Oil</span></li></ul>
+                <p class="meth"><b>Method.</b> Simply diffuse an equal number of drops of each essential oil in your diffuser.</p>
+              </div>
+            </div>
+          </details>
+          <details id="a-video">
+            <summary><span class="sl">Watch the video</span><span class="pm" aria-hidden="true"></span></summary>
+            <div class="acc-b">
+              <div class="yt" data-id="RlRiGLRkvOc" data-title="The Benefits of Frankincense Essential Oil">
+                <a class="yt-play" href="https://www.youtube.com/watch?v=RlRiGLRkvOc" target="_blank" rel="noopener">
+                  <img src="https://i.ytimg.com/vi/RlRiGLRkvOc/sddefault.jpg" data-fallback="https://i.ytimg.com/vi/RlRiGLRkvOc/hqdefault.jpg" onerror="this.onerror=null;this.src=this.dataset.fallback" alt="" width="640" height="480" loading="lazy" decoding="async">
+                  <span class="yt-ic" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M8.5 5.8v12.4L18.6 12z"/></svg></span>
+                  <span class="yt-l">Play video: The Benefits of Frankincense Essential Oil<span class="yt-x"> (opens YouTube)</span></span>
+                </a>
+              </div>
+              <ul class="tlinks">
+                <li><a href="https://www.youtube.com/watch?v=RlRiGLRkvOc" target="_blank" rel="noopener">Watch on YouTube <span class="nt">(opens in a new tab)</span></a></li>
+                <li><a href="https://www.youtube.com/c/Miraclebotanicalsessentialoil/videos" target="_blank" rel="noopener">See all our videos <span class="nt">(opens in a new tab)</span></a></li>
+              </ul>
+            </div>
+          </details>
+          <details id="a-tech">
+            <summary><span class="sl">Technical information</span><span class="pm" aria-hidden="true"></span></summary>
+            <div class="acc-b">
+              <dl class="spec">
+                <div><dt>Botanical Name</dt><dd>Boswellia Sacra</dd></div>
+                <div><dt>Common Name</dt><dd>Green Hojari Frankincense</dd></div>
+                <div><dt>Plant Part</dt><dd>Resin</dd></div>
+                <div><dt>Method of Extraction</dt><dd>Hydrodistilled</dd></div>
+                <div><dt>Country of Origin</dt><dd>Oman</dd></div>
+                <div><dt>Oil Color/Consistency</dt><dd>Clear with Yellow Tinge and Thin Consistency</dd></div>
+                <div><dt>Aroma</dt><dd>Sweet, Light, Warm, Resinous</dd></div>
+                <div><dt>Perfumery Note</dt><dd>Base</dd></div>
+                <div><dt>Main Chemical Components</dt><dd>alpha-Pinene, Limonene, Camphene</dd></div>
+              </dl>
+              <ul class="tlinks">
+                <li><a href="https://www.dropbox.com/scl/fi/d356yasxbcshtag258fh8/Frankincense-Sacra-EO-GCMS-2026.pdf?rlkey=0xwhm3hotybkz7nj8i0cb62bb&amp;dl=0" target="_blank" rel="noopener">View the GC/MS report <span class="nt">(opens in a new tab)</span></a></li>
+                <li><a href="https://www.dropbox.com/scl/fi/kukd6um6zhaaw2rxb9ya9/Frankincense-Sacra-EO-CofA-2026.pdf?rlkey=em1y0qwcv6vqw85qtm9f6zjc6&amp;dl=0" target="_blank" rel="noopener">View the certificate of analysis <span class="nt">(opens in a new tab)</span></a></li>
+              </ul>
+            </div>
+          </details>
+        </div>
+      </section>
     </div>
   </section>
 </div>
@@ -79,7 +201,7 @@
         <div><b>Base note</b>It lasts, and holds a blend together</div>
         <div><b>Hydrodistilled</b>From the resin of the tree</div>
         <div><b>Green Hojari</b>The grade of resin used</div>
-        <div><b>October 2023</b>When this batch was distilled</div>
+        <div><b>Clear, with a yellow tinge</b>A thin oil</div>
       </div>
     </div>
   </div>
@@ -94,21 +216,22 @@
   </div>
 </section>
 
-<!-- 5. Lab report -->
+<!-- 5. Lab report: the 2026 GC/MS report (sacra-content.json, lab_2026). The report gives no distillation month, so none is shown.
+     Both reports are PDFs on Dropbox: they open in a new tab and say so. -->
 <section class="sec labsec" id="lab">
   <div class="wrap">
     <div>
       <h2 style="max-width:14ch">A lab read this batch. Here is what it found.</h2>
       <p class="lede">Gas chromatography separates an oil into its compounds and measures each one. These are the three largest in this batch.</p>
-      <p style="margin-top:30px"><a class="btn line" href="#">Open the full report</a></p>
+      <p class="lab-go"><a class="btn line tab2" href="https://www.dropbox.com/scl/fi/d356yasxbcshtag258fh8/Frankincense-Sacra-EO-GCMS-2026.pdf?rlkey=0xwhm3hotybkz7nj8i0cb62bb&amp;dl=0" target="_blank" rel="noopener"><span>Open the full report</span> <span class="nt">(opens in a new tab)</span></a><a class="btn line tab2" href="https://www.dropbox.com/scl/fi/kukd6um6zhaaw2rxb9ya9/Frankincense-Sacra-EO-CofA-2026.pdf?rlkey=em1y0qwcv6vqw85qtm9f6zjc6&amp;dl=0" target="_blank" rel="noopener"><span>Certificate of analysis</span> <span class="nt">(opens in a new tab)</span></a></p>
     </div>
     <div class="report">
-      <div class="hd"><span><b>Frankincense Sacra</b><em>Boswellia sacra</em>, Oman</span><span>Distilled October 2023</span></div>
+      <div class="hd"><span><b>Frankincense Sacra</b><em>Boswellia sacra</em>, Oman</span><span>GC/MS report, 2026</span></div>
       <ol>
-        <li><span>alpha-Pinene</span><b>66.53%</b><span class="t"><i style="--w:66.53%"></i></span></li>
-        <li><span>Limonene</span><b>6.30%</b><span class="t"><i style="--w:6.3%"></i></span></li>
-        <li><span>Camphene</span><b>3.42%</b><span class="t"><i style="--w:3.42%"></i></span></li>
-        <li><span>Other compounds</span><b>23.75%</b><span class="t"><i style="--w:23.75%;background:#B9C3AC"></i></span></li>
+        <li><span>alpha-Pinene</span><b>65.37%</b><span class="t"><i style="--w:65.37%"></i></span></li>
+        <li><span>Limonene</span><b>12.00%</b><span class="t"><i style="--w:12%"></i></span></li>
+        <li><span>beta-Pinene</span><b>2.94%</b><span class="t"><i style="--w:2.94%"></i></span></li>
+        <li><span>Other compounds</span><b>19.69%</b><span class="t"><i style="--w:19.69%;background:#B9C3AC"></i></span></li>
       </ol>
     </div>
   </div>
@@ -119,7 +242,7 @@
   <div class="wrap">
     <h2 style="max-width:18ch">How Sacra compares with the other six.</h2>
     <p class="lede">Seven species, four countries. Prices are for 5 ml.</p>
-    <div class="cmp-wrap"><table class="cmp"><thead><tr><th>Species</th><th>Grown in</th><th>How it smells</th><th>5 ml</th><th></th></tr></thead><tbody id="cmp"></tbody></table></div>
+    <div class="cmp-wrap"><table class="cmp"><thead><tr><th>Species</th><th>Grown in</th><th>How it smells</th><th>5 ml</th><th><span class="vh">Product page</span></th></tr></thead><tbody id="cmp"></tbody></table></div>
   </div>
 </section>
 
@@ -132,8 +255,10 @@
 </section>
 </main>
 
-<div class="buybar"><div class="wrap"><span class="onwall"><span class="bottle"><img src="media/bottles/sacra.webp" alt=""></span></span><div><b>Frankincense Sacra</b> <span><span data-size>5 ml</span>, Oman</span></div><button class="btn">Add to cart, <span data-price>$19.97</span></button></div></div>
+<!-- the buy bar slides up once the main Add to cart button has scrolled away. Its thumbnail is photo(P.sacra), drawn by pdp.js. -->
+<div class="buybar"><div class="wrap"><span class="bb-ph"></span><div><b>Frankincense Sacra</b> <span><span data-size>5 ml</span>, Oman</span></div><button type="button" class="btn">Add to cart, <span data-price>$19.97</span></button></div></div>
 <footer class="foot" id="foot"></footer>
 <script src="mb.js"></script>
+<script src="pdp.js"></script>
 </body>
 </html>
