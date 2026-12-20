@@ -5,7 +5,6 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <title>Miracle Botanicals: pure essential oils, poured by hand in Hawaii</title>
-<!-- tab and home-screen icon: the store's own favicon (MB-Center-logo-heart-of-hawaii-essential-oils.png), 19 Dec -->
 <link rel="icon" href="media/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="media/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -16,20 +15,11 @@
 </head>
 <body data-page="home">
 <main>
-
-<!-- 1. First view: a slideshow of three slides in one rounded panel (Riand's ask 1). Slide 1 is v30's plant picker, unchanged
-     except its sub line. Slides 2 and 3 are image slides: a solid color block carries the text, the photo blends in on the right
-     (on phones: text on top, photo below). All three share one grid cell, so the tallest sets the height and nothing jumps.
-     Autoplay, the controls and the swipe are in home.js.
-     In Shopify: a slideshow section with "image slide" blocks (image, color, heading, text, button label, link) and one
-     "plant picker" block; settings: autoplay on/off and seconds per slide. Staff add, remove and reorder slides in the editor. -->
 <section class="slides" id="highlights" aria-roledescription="carousel" aria-label="Highlights">
   <div class="sl-panel panel" id="sl-panel">
-
-    <!-- slide 1: pick a plant. The colour, the photo and the bottle change. Frankincense Sacra leads: seven species is the shop's signature. -->
     <div class="slide hero2 on" id="slide-1" role="group" aria-roledescription="slide" aria-label="1 of 3: Pick a plant" style="--pc:#7A3F0E">
       <div class="h-bg">
-        <img class="on" src="media/mb-resin.webp" alt="Frankincense resin on the bark of a Boswellia tree">
+        <img class="on" src="media/mb-resin.webp" alt="Frankincense resin on the bark of a Boswellia tree" fetchpriority="high">
         <video src="media/mb-field.mp4" poster="media/mb-lavender-field-1000.webp" muted loop playsinline preload="none" aria-label="Rows of lavender in flower"></video>
         <img src="media/mb-iliahi-flowers-1000.webp" alt="Flowers of the Hawaiian sandalwood tree" loading="lazy">
         <img src="media/mb-rosa-damascena-celsiana-1000.webp" alt="A damask rose in flower" loading="lazy">
@@ -44,9 +34,6 @@
         <div class="h-stage" aria-live="polite"></div>
       </div>
     </div>
-
-    <!-- slide 2: their holiday gift guide. Their banner photo has no text in it. Its file carries seams (a sharp photo pasted over
-         an enlarged copy of itself), so home.css shows only the clean middle of it. -->
     <div class="slide sl-img" id="slide-2" role="group" aria-roledescription="slide" aria-label="2 of 3: Holiday gift guide" style="--pc:#7A3F0E" inert aria-hidden="true">
       <div class="s-in">
         <div class="s-copy">
@@ -57,12 +44,11 @@
       </div>
       <div class="s-ph s-ph-crop"><span class="s-crop"><img src="media/slides/gift-guide.webp" alt="A present wrapped in brown paper and string, with a pine sprig, cinnamon sticks and a cookie, beside dried orange slices on a wooden table" width="1400" height="788" loading="lazy" decoding="async"></span></div>
     </div>
-
-    <!-- slide 3: shipping from Hawaii. Their wording and prices. -->
     <div class="slide sl-img" id="slide-3" role="group" aria-roledescription="slide" aria-label="3 of 3: Shipping from Hawaiʻi" style="--pc:#0D5C55" inert aria-hidden="true">
       <div class="s-in">
         <div class="s-copy">
           <h2>USPS shipping delays from Hawaiʻi</h2>
+          <p class="s-txt">Ground shipping is taking 10 to 20 business days.</p>
           <p class="s-txt s-ask">Need it sooner?</p>
           <ul class="s-list">
             <li><b>Priority Mail:</b> $13, free on orders of $75 or more.</li>
@@ -74,8 +60,6 @@
       <div class="s-ph"><img src="media/slides/shipping.webp" alt="Red flowers and broad green leaves in a garden, with a waterfall on the hills behind" width="1400" height="788" loading="lazy" decoding="async"></div>
     </div>
   </div>
-
-  <!-- the controls sit under the panel, on white. Every one is at least 48px tall. home.js keeps their state. -->
   <div class="sl-ctrl">
     <button type="button" class="sl-btn sl-play"><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="6.5" y="5" width="3.6" height="14" rx="1"/><rect x="13.9" y="5" width="3.6" height="14" rx="1"/></svg><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true" focusable="false" hidden><path d="M8 5.6v12.8c0 .8.9 1.3 1.6.8l9.6-6.4c.6-.4.6-1.2 0-1.6L9.6 4.8C8.9 4.3 8 4.8 8 5.6z"/></svg><span class="sl-word">Pause</span><span class="vh"> the slideshow</span></button>
     <button type="button" class="sl-btn sl-arw sl-prev" aria-label="Previous slide" aria-controls="sl-panel"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14.5 5.5L8 12l6.5 6.5"/></svg></button>
@@ -86,7 +70,6 @@
     </div>
     <button type="button" class="sl-btn sl-arw sl-next" aria-label="Next slide" aria-controls="sl-panel"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9.5 5.5L16 12l-6.5 6.5"/></svg></button>
   </div>
-  <!-- announces the new slide, only when the visitor changed it -->
   <p class="vh sl-live" aria-live="polite" aria-atomic="true"></p>
 </section>
 <div class="wrap factwrap"><div class="factrow">
@@ -95,13 +78,10 @@
   <div><b>1 to 2 days</b>from our shop to the post</div>
   <div><b>45 day returns</b>if the scent is not for you</div>
 </div></div>
-
-<!-- 2. The shelf: buy straight from the card. Best sellers first and selected on load (ask 2).
-     In Shopify the Best sellers tab reads their best-selling-collection, which sorts itself by sales. -->
 <section class="sec" id="shelf">
   <div class="wrap">
     <div class="shelf-top">
-      <div><h2>From the shelf.</h2><p class="lede">What our customers buy most. In the shop this list updates itself as orders come in.</p><p class="small" style="margin-top:10px">The flower on each oil is its scent. Longer petals mean more of that scent.</p></div>
+      <div><h2>From the shelf.</h2><p class="lede">What our customers buy most.</p><p class="small" style="margin-top:10px">The flower on each oil is its scent. Longer petals mean more of that scent.</p></div>
       <div class="tabs" role="tablist" aria-label="Choose a shelf">
         <button role="tab" id="tab-best" data-g="best" aria-selected="true" aria-controls="grid">Best sellers</button>
         <button role="tab" id="tab-lav" data-g="lav" aria-selected="false" aria-controls="grid">Lavender</button>
@@ -110,11 +90,9 @@
       </div>
     </div>
     <div class="grid" id="grid" role="tabpanel" aria-labelledby="tab-best"></div>
-    <div class="shelf-more"><a class="btn" href="https://miraclebotanicals.com/collections/best-selling-collection">Shop all best sellers</a><a class="btn line" href="https://miraclebotanicals.com/collections/all">Shop all 389 products</a></div>
+    <div class="shelf-more"><a class="btn" href="https://miraclebotanicals.com/collections/best-selling-collection">Shop all best sellers</a><a class="btn line" href="https://miraclebotanicals.com/collections/all">Shop all products</a></div>
   </div>
 </section>
-
-<!-- 3. Shop by need: what do you want it for? The last choice, "More", lists all 24 of their need collections (ask 6). -->
 <section class="sec need" id="need">
   <div class="wrap">
     <div>
@@ -129,19 +107,13 @@
     </div>
   </div>
 </section>
-
-<!-- 4. Find by scent (ask 3). Six labeled rows say how much of each scent the visitor likes (None, Some, A lot). The flower from
-     the logo is a live picture of those choices, and tapping a petal still works. The three closest oils follow.
-     In Shopify: each product has six number fields (0 to 3) that staff fill in or correct in the bulk editor; this reads them. -->
 <section class="panel scentlab" id="scent">
   <div class="wrap2">
     <div class="sf-ctl">
       <h2>Tell us what you like to smell.</h2>
       <p class="lede">Choose how much of each scent you like. Your three closest oils change as you go.</p>
-      <div class="sf-start"><p class="sf-note">We started you with floral and sweet. Change them to suit you.</p><button type="button" class="btn ghost sm sf-clear">Clear all</button></div>
+      <div class="sf-start"><p class="sf-note">We started you with floral and fresh. Change them to suit you.</p><button type="button" class="btn ghost sm sf-clear">Clear all</button></div>
       <ul class="sf-rows"></ul>
-      <!-- fix round 1 (RIAND-04): on phones the matches sit below the flower, so this line under the rows names the closest oil
-           as it changes (not a live region: .sf-live already reads the result) and the button jumps down to all three -->
       <div class="sf-sum"><p class="sf-top"></p><a class="btn onphoto sm" href="#matches-h">See your 3 closest oils</a></div>
     </div>
     <div class="sf-out">
@@ -152,8 +124,6 @@
     </div>
   </div>
 </section>
-
-<!-- 5. Seven frankincense, one at a time -->
 <section class="panel fx" id="frankincense">
   <div class="wrap2">
     <div>
@@ -164,10 +134,6 @@
     <div class="fx-view" aria-live="polite"></div>
   </div>
 </section>
-
-<!-- 6. Four steps, restored from Option B. Every card has a real picture: footage with a poster frame, or a photo.
-     Fix round 1 (ACCESS-08): the footage no longer plays on its own (spec section 2: nothing moves except the slideshow), so each
-     video shows its poster frame. To bring the motion back, add a visible Play / Pause button per card, never autoplay. -->
 <section class="sec steps" id="steps">
   <div class="wrap">
     <div class="steps-top"><h2>Four steps between the plant and your door.</h2><p class="lede">Nothing is added along the way. What leaves the still is what is in the bottle.</p></div>
@@ -179,8 +145,6 @@
     </ol>
   </div>
 </section>
-
-<!-- 7. Proof: the lab report, beside his labelled bottle. Numbers from their 2026 GC/MS report (sacra-content.json, lab_2026). -->
 <section class="sec proof" id="lab">
   <div class="wrap">
     <div>
@@ -201,27 +165,20 @@
     </div>
   </div>
 </section>
-
-<!-- 8. Where we are -->
 <section class="place-sec panel" id="us">
   <img src="media/mb-laupahoehoe-point-2000.webp" alt="The coast at Laupahoehoe Point on the Big Island of Hawaii" loading="lazy">
   <div class="wrap">
     <p class="say">We are a family shop in Keaau, on the Big Island of Hawaii. Since 2011, every order has been poured by hand.</p>
     <dl class="nums"><div><dt>2011</dt><dd>the year we started</dd></div><div><dt>389</dt><dd>botanical products</dd></div><div><dt>181</dt><dd>single essential oils</dd></div><div><dt>4.97</dt><dd>average from 1,759 reviews</dd></div></dl>
-    <!-- Riand's catalog numbers in full (ask 5), as prose rather than beside menu links: the live collections count differently -->
     <p class="nums-all">389 botanical products in all: 181 single essential oils, 75 essential oil blends, 19 carrier oils and 34 sets, plus hydrosols, resins and more.</p>
   </div>
 </section>
-
-<!-- 9. Reviews -->
 <section class="panel tintp rev-sec" id="reviews">
   <div class="wrap2">
     <div class="rev-top"><h2>People come back for these oils.</h2><p class="score"><b>4.97</b><span class="stars" aria-hidden="true">★★★★★</span> from 1,759 reviews</p></div>
     <div class="rev-grid"></div>
   </div>
 </section>
-
-<!-- 10. Questions -->
 <section class="sec faq" id="faq">
   <div class="wrap">
     <div><h2>Before you order.</h2><p class="lede">The short answers. For anything else, write to us and a person replies.</p></div>
@@ -229,12 +186,11 @@
       <details open><summary>How fast do you ship?</summary><p>Orders leave Keaau, Hawaii in 1 to 2 business days. US orders of $40 or more ship free.</p></details>
       <details><summary>What if I do not like the scent?</summary><p>You have 45 days to send it back.</p></details>
       <details><summary>How do I know what is in the bottle?</summary><p>Each oil has a GC/MS lab report on its product page. It lists the compounds found in that oil and how much of each.</p></details>
-      <details><summary>Which oil should I start with?</summary><p>Start from what you want it for. The need finder on this page gives you three oils for each use, and the scent flower matches oils to what you like to smell.</p></details>
+      <details><summary>Which oil should I start with?</summary><p>Start from what you want it for. Further up this page, pick a reason and we show you three oils to start with. Or choose the scents you like, and we show you the three closest oils.</p></details>
     </div>
   </div>
 </section>
 </main>
-
 <footer class="foot" id="foot"></footer>
 <script src="mb.js"></script>
 <script src="home.js"></script>

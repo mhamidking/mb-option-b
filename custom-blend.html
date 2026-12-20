@@ -14,13 +14,7 @@
 <link rel="stylesheet" href="blend.css">
 </head>
 <body data-page="blend">
-<!-- The Custom Blend listing (live: /products/custom-blend). Ask 7: the blend maker lives here now, not on the home page and
-     not in the header or footer. Nothing on the site links to this page; the lead session sends Riand the direct link.
-     In Shopify: a section on the Custom Blend product template. Add to cart posts the variant for the chosen amount with the
-     recipe as line-item properties, so the order arrives with the recipe attached. -->
 <main>
-
-<!-- 1. Buy: the product-page layout. Title, description and amounts are the store's own (custom-blend.json). -->
 <div class="wrap">
   <nav class="crumb" aria-label="Breadcrumb"><a href="index.html">Home</a> / <a href="https://miraclebotanicals.com/collections/all-essential-oil-blends-miracle-botanicals">Blends</a> / <span aria-current="page">Custom blend</span></nav>
   <section class="pdp cb" aria-labelledby="cb-h">
@@ -29,7 +23,6 @@
       <p class="kind">Made to order in Keaau, Hawaii</p>
       <h1 id="cb-h">Essential Oil Custom Blend</h1>
       <p class="cb-price">From $35.00</p>
-      <!-- their description, verbatim from the live listing (do not edit) -->
       <div class="cb-desc"><ul>
 <li>Create a Custom Blend for specific physical, spiritual or emotional issues.</li>
 <li>Choose from hundreds of essential oils, and utilize the intuitive and practical knowledge experienced aroma alchemists.</li>
@@ -44,10 +37,6 @@
           <li><span class="n">3</span><span>Choose the amount we agreed and add it to your cart.</span></li>
         </ol>
       </div>
-      <!-- v31 fix round 1 (RIAND-01): most customers who pay here agreed their recipe by email first (their own listing says so),
-           so the order says which recipe to make. "By email" is chosen until the visitor uses the planner; then "the recipe I
-           planned" is chosen for them, and only that choice sends the planner's recipe with the order. In Shopify both are
-           line-item properties: "Recipe" (the planner's recipe, or "Recipe agreed by email") and the optional name or email. -->
       <div class="cb-buy" id="amount">
         <label class="cb-l" for="cb-amt">Agreed amount</label>
         <select id="cb-amt" class="cb-sel" name="amount"><option value="35">$35.00</option></select>
@@ -73,8 +62,6 @@
     </div>
   </section>
 </div>
-
-<!-- 2. Plan your blend: v30's blend maker, moved here. blend.js draws the rows and fills the result card. -->
 <section class="panel blend" id="plan" aria-labelledby="plan-h">
   <div class="wrap2">
     <div>
@@ -92,13 +79,12 @@
       <ol id="bl-list"></ol>
       <p class="small">Six drops in a diffuser with water. Scale it up in the same proportions.</p>
       <a class="btn" id="bl-mail" href="mailto:orders@miraclebotanicals.com?subject=Custom%20blend%20request">Email this recipe to us</a>
-      <p class="small" id="bl-goes">To send this recipe, choose it when you <a href="#amount">add your agreed amount</a>.</p>
+      <p class="small" id="bl-goes">To send it with your order, <a href="#amount">choose "Use the recipe I planned on this page"</a>.</p>
       <button class="btn line" type="button" id="bl-buy3"><span>Or buy the three oils and mix it yourself</span><span class="p"></span></button>
     </div>
   </div>
 </section>
 </main>
-
 <footer class="foot" id="foot"></footer>
 <script src="mb.js"></script>
 <script src="blend.js"></script>

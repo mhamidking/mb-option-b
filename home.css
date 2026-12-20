@@ -1,31 +1,15 @@
-/* Home page styles (index.html only). Loaded after mb.css and may override it. v31, builder B2 (spec section 5).
-   Readability standard: body 17px, ledes 19px, nothing visible under 15px, controls at least 44 x 44 (primary ones 48 tall),
-   contrast 4.5:1, a visible focus ring everywhere, nothing moves on its own except the slideshow, reduced motion respected
-   (mb.css turns every transition and animation off under prefers-reduced-motion). */
-
-/* ================= 1. the slideshow ================= */
-/* One rounded panel (v30's hero shape and margins). The slides share one grid cell, so the tallest sets the height and the panel
-   never jumps between slides. On a 900px tall screen the panel stops short enough for the controls to show without scrolling. */
 .slides{margin-top:16px}
 .sl-panel{display:grid;background:var(--resin);min-height:min(740px,calc(100vh - var(--headh) - 140px))}
 .slide{grid-area:1/1;position:relative;min-width:0;opacity:0;visibility:hidden;z-index:0}
-/* cross-fade: the new slide fades in over the old one, which stays opaque underneath until the fade is done (home.js) */
 .slide.on{opacity:1;visibility:visible;z-index:2;transition:opacity .6s ease,--pc .7s}
 .slide.was{opacity:1;visibility:visible;z-index:1}
 .slides .hero2{margin:0;min-height:0}
-
-/* slides 2 and 3: the hero's structure. A solid color block on the left carries the text; the photo sits on the right and
-   blends in under a gradient like .hero2::before. The text ends by 45% of the panel (.s-copy; on screens wider than 1440 the
-   text column is centered like slide 1's, so it ends 70px short of the middle), and the solid part runs past both, so text
-   never sits on the photo (test_home.py checks it at every test width, and at 1920 and 2560). */
 .sl-img{display:flex;background:var(--pc)}
 .s-ph{position:absolute;inset:0 0 0 36%;overflow:hidden;container-type:size}
 .s-ph>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .sl-img::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:linear-gradient(90deg,var(--pc) 0,var(--pc) max(48%,calc(50% - 30px)),transparent 74%),linear-gradient(0deg,rgba(0,0,0,.22),transparent 38%);
   background:linear-gradient(90deg,var(--pc) 0,var(--pc) max(48%,calc(50% - 30px)),transparent 74%),linear-gradient(0deg,rgba(0,0,0,.22),transparent 38%),linear-gradient(180deg,color-mix(in srgb,var(--pc) 60%,transparent),transparent 34%)}
-/* their gift guide banner has seams baked in (a sharp photo pasted over an enlarged copy of itself, edges at x 145 and 1256 and
-   y 739 of the 1400 x 788 file). .s-crop shows only the clean middle (x 150-1250, y 0-732) and covers the box like
-   object-fit: cover, using container query units. --px and --py place it, like object-position. */
 .s-crop{--w:max(100cqw,calc(100cqh * 1100 / 732));position:absolute;width:var(--w);aspect-ratio:1100/732;
   left:calc((100cqw - var(--w)) * var(--px,.5));top:calc((100cqh - var(--w) * 732 / 1100) * var(--py,.5))}
 .s-crop img{position:absolute;max-width:none;width:calc(100% * 1400 / 1100);height:calc(100% * 788 / 732);left:calc(-100% * 150 / 1100);top:0}
@@ -39,8 +23,6 @@
 .s-list li::before{content:"";position:absolute;left:2px;top:calc(4px + .75em - 4px);width:8px;height:8px;border-radius:50%;background:currentColor}
 .s-list b{font-weight:600;color:#fff}
 .s-go{margin-top:34px}
-
-/* the controls, under the panel on white: Pause, Previous, the three labeled slide buttons, Next. All at least 48px tall. */
 .sl-ctrl{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px;margin:14px 20px 0}
 .sl-btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;min-width:48px;padding:0 20px;border:1px solid rgba(16,35,26,.32);border-radius:999px;background:#fff;color:var(--ink);font-size:16px;font-weight:500;line-height:1.25;transition:background-color .2s,border-color .2s,color .2s}
 .sl-btn:hover{background:rgba(16,35,26,.07);border-color:rgba(16,35,26,.55)}
@@ -50,18 +32,11 @@
 .sl-arw{width:48px;padding:0}
 .sl-arw svg{fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 .sl-dots{display:flex;gap:8px}
-/* the current slide's button is filled; while the slideshow plays it carries a thin line that fills over the 9 seconds */
 .sl-dot[aria-current=true],.sl-dot[aria-current=true]:hover{background:var(--ink);border-color:var(--ink);color:#fff}
 .sl-prog{position:absolute;left:20px;right:20px;bottom:7px;height:3px;border-radius:2px;background:rgba(255,255,255,.3);overflow:hidden;opacity:0;transition:opacity .2s}
 .sl-prog i{display:block;height:100%;background:#fff;transform:scaleX(0);transform-origin:left center}
 .slides.playing .sl-dot[aria-current=true] .sl-prog{opacity:1}
 html:not(.js) .sl-ctrl{display:none}
-
-/* fix round 1 (RIAND-02): a laptop screen is often only 700 to 800px tall once the browser's bars are drawn. Up to 880px of
-   height, slide 1 and the image slides get less padding, a headline sized to the height and a shorter stage, so the panel and
-   the controls under it fit in the first view at 1440 x 790 (home.js also holds the slideshow until the controls are fully on
-   screen). Up to 780px of height the headline and the line under it get wider measures, so they take fewer lines, the plant
-   buttons are 48px tall and the plant card drops its scent row (as on phones). */
 @media (min-width:1001px) and (max-height:880px){
   .slides .h-in,.s-in{padding-top:40px;padding-bottom:32px}
   .slides .h-copy h1,.sl-img h2{font-size:clamp(44px,min(5.5vw,9.4vh),88px)}
@@ -83,20 +58,15 @@ html:not(.js) .sl-ctrl{display:none}
   .slides .h-card{padding:18px 20px 18px 40px}
   .slides .h-card .fl-row{display:none}
   .s-list li{padding:2px 0 2px 22px}
+  .s-in{padding-top:28px;padding-bottom:24px}
+  .s-txt{margin-top:10px}
+  .s-go{margin-top:16px}
 }
-/* fix round 1 (ACCESS-07, VISUAL-02): from 1001 to 1199px the right-hand column is narrow. A smaller bottle and card keep them
-   inside it (at most a few pixels into the gap), so they never cover the end of the line under the headline. */
 @media (min-width:1001px) and (max-width:1199px){
   .slides .h-stage .bottle{height:min(400px,46vh);margin-right:-20px}
   .slides .h-card{width:280px}
-  /* the text column reaches further across at these widths, so the color block stays solid under all of it (4.5:1 over the
-     brightest photo, the rose) before the photo fades in */
-  .slides .hero2::before{background:linear-gradient(90deg,var(--pc) 0,var(--pc) 46%,transparent 78%),linear-gradient(0deg,rgba(0,0,0,.3),transparent 40%),linear-gradient(180deg,color-mix(in srgb,var(--pc) 70%,transparent),transparent 38%)}
+  .slides .hero2::before{background:linear-gradient(90deg,var(--pc) 0,var(--pc) 46%,transparent 78%),linear-gradient(0deg,rgba(0,0,0,.3),transparent 40%);background:linear-gradient(90deg,var(--pc) 0,var(--pc) 46%,transparent 78%),linear-gradient(0deg,rgba(0,0,0,.3),transparent 40%),linear-gradient(180deg,color-mix(in srgb,var(--pc) 70%,transparent),transparent 38%)}
 }
-
-/* ================= 2. shelf: nothing home-only beyond mb.css ================= */
-
-/* ================= 4. find by scent ================= */
 .scentlab .wrap2{align-items:start}
 .sf-start{display:flex;align-items:center;justify-content:space-between;gap:12px 20px;flex-wrap:wrap;margin-top:28px}
 .sf-note{font-size:16px;line-height:1.5;color:rgba(255,255,255,.88);max-width:42ch}
@@ -109,36 +79,25 @@ html:not(.js) .sl-ctrl{display:none}
 .sf-seg button{min-width:72px;height:48px;padding:0 14px;border-radius:999px;border:1px solid rgba(255,255,255,.5);background:rgba(255,255,255,.06);color:#fff;font-size:16px;font-weight:500;white-space:nowrap;transition:background-color .2s,color .2s,border-color .2s}
 .sf-seg button:hover{background:rgba(255,255,255,.18)}
 .sf-seg [aria-pressed=true],.sf-seg [aria-pressed=true]:hover{background:#fff;border-color:#fff;color:var(--ink)}
-/* fix round 1 (RIAND-04): one line under the rows naming the closest oil, and a button down to all three (phones and tablets) */
 .sf-sum{display:none}
-/* the flower (smaller than v30, about 320px) and the matches stay in view while the visitor works down the rows */
 .sf-out{position:sticky;top:calc(var(--headh) + 24px)}
 .scentlab .pflower{width:min(320px,100%);margin:0 auto}
-.scentlab .pflower text{font-size:20px}   /* 16px as drawn at 320px wide */
+.scentlab .pflower text{font-size:20px}
 .sf-out .m-top{font-family:var(--hd);font-size:23px;font-weight:500;letter-spacing:-.01em;line-height:1.2;color:#fff;margin:26px 0 14px}
-/* fix round 1 (RIAND-04): .scentlab is a .panel, which now clips without being a scroll container (mb.css), so this really
-   sticks. When the flower and the matches are taller than the room under the header, the block sticks by its bottom instead
-   (home.js keeps its height in --sfh), so the three matches stay on screen while the visitor works down the rows. */
 @media (min-width:1001px){
   .sf-out{top:min(calc(var(--headh) + 24px),calc(100vh - var(--sfh,0px) - 16px))}
-  /* the % pill sits beside the name, not above it, which saves a line on every match */
   .matches .pct{float:right;margin:0 0 4px 10px}
-  /* room under the last row, so the block can still sit lower than the rows while the visitor uses the last ones */
   .sf-ctl{padding-bottom:120px}
 }
-/* on shorter laptop screens the flower is a little smaller (its labels drawn larger, so they stay 15px or more on screen) */
 @media (min-width:1001px) and (max-height:880px){
   .scentlab .pflower{width:clamp(250px,calc(100vh - 560px),320px)}
   .scentlab .pflower text{font-size:24px}
   .sf-out .m-top{margin:16px 0 10px}
   .matches{gap:10px}
 }
-
-/* ================= phone and tablet (1000px and narrower) ================= */
 @media (max-width:1000px){
   .slides{margin-top:10px}
   .sl-panel{min-height:0}
-  /* image slides: the color block with the text on top, the photo below it (as .hero2 does on phones) */
   .sl-img{flex-direction:column}
   .sl-img::before{display:none}
   .s-in{flex:none;max-width:none;margin:0;padding:34px 20px 24px;justify-content:flex-start}
@@ -149,11 +108,9 @@ html:not(.js) .sl-ctrl{display:none}
   .sl-img h2{font-size:44px}
   .s-txt{margin-top:18px}
   .s-go{margin-top:26px}
-  /* controls: Pause, Previous and Next on one row, the three slide buttons on the row under it */
   .sl-ctrl{margin:12px 10px 0;gap:10px 8px}
   .sl-next{order:3}
   .sl-dots{order:4;flex-basis:100%;justify-content:center}
-  /* scent finder: the rows first, then the flower and the matches */
   .sf-out{position:static}
   .sf-row{display:flex;flex-wrap:wrap;align-items:center;column-gap:10px;row-gap:6px}
   .sf-dot{flex:none}
@@ -161,7 +118,7 @@ html:not(.js) .sl-ctrl{display:none}
   .sf-seg{margin-left:auto}
   .sf-help{order:4;flex-basis:100%}
   .sf-seg button{min-width:0;padding:0 13px}
-  .scentlab .pflower text{font-size:21px}  /* at least 15px as drawn on a 360px screen */
+  .scentlab .pflower text{font-size:21px}
   .sf-sum{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 16px;margin-top:20px}
   .sf-top{font-size:17px;line-height:1.45;color:rgba(255,255,255,.92)}
   .sf-top b{font-weight:600;color:#fff}
@@ -171,6 +128,6 @@ html:not(.js) .sl-ctrl{display:none}
   .sl-dot{padding:6px 8px;font-size:15px;text-align:center}
   .sl-prog{left:12px;right:12px;bottom:5px}
 }
-/* Riand's full catalog breakdown under the About us numbers (lead, 19 Dec). Sits on the darkest part of the photo scrim. */
 #us .nums-all{margin-top:22px;max-width:60ch;font-size:17px;line-height:1.5;color:var(--bone);text-wrap:pretty}
 @media (max-width:1000px){#us .nums-all{margin-top:18px}}
+@supports not (width:1cqw){.s-crop{inset:0;width:auto;aspect-ratio:auto}.s-crop img{left:0;top:0;width:100%;height:100%;object-fit:cover}}

@@ -1,30 +1,23 @@
-/* Miracle Botanicals, v31 shared styles. Every page loads this first, then its own file (home.css, pdp.css, blend.css),
-   which may override anything here. Look, palette, fonts, rounded panels and the scent flower are v30's.
-   v31: readability for older customers (body 17px/1.6, ledes 19px, small print 15px, nothing visible under 15px except the
-   cart badge and the card origin pill; controls at least 44 x 44, primary ones at least 48 tall), white-background product
-   photos (.ph4), the two-row header with click-open menus, the phone menu, the new footer, cart notes, need finder "More".
-   The sticky header's height is in --headh (mb.js keeps it exact): use it for every sticky offset. */
 :root{
   --forest:#0B3B2C; --forest-2:#124A38; --moss:#1F6B3A; --moss-d:#17552D; --leaf:#76A13E; --rose:#B5126A;
   --paper:#FFFFFF; --bone:#FFFFFF; --tint:#F1F6EA; --ink:#10231A; --mid:#55635A; --line:rgba(16,35,26,.15); --line-l:rgba(255,255,255,.26);
   --lav:#4A2C82; --resin:#7A3F0E; --teal:#0D5C55; --damask:#8E1450;
   --hd:"Fraunces","PT Serif",Georgia,serif; --tx:"Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
   --ease:cubic-bezier(.2,.7,.2,1); --pad:48px;
-  --gap:104px; /* the one space between every top-level section, every page */
-  --headh:121px; /* the sticky header (row 1 68px + row 2 52px + border). 65px on phones. mb.js sets the measured value. */
+  --gap:104px;
+  --headh:121px;
 }
 @property --pc{syntax:'<color>';inherits:true;initial-value:#4A2C82}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 html{scroll-behavior:smooth;scroll-padding-top:calc(var(--headh) + 16px)}
-html.lock{overflow:hidden} /* page scroll is locked while the phone menu is open */
+html.lock{overflow:hidden}
 body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.6 var(--tx);-webkit-font-smoothing:antialiased}
 img,video{display:block;max-width:100%}
 button{font:inherit;color:inherit;cursor:pointer}
 a{color:inherit;text-decoration:none}
-p a:not([class]){text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px} /* links inside running text */
+p a:not([class]){text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
 a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--ink);outline-offset:2px;box-shadow:0 0 0 4px #fff}
-/* fix round 1 (VISUAL-11): headings and short labels wrap into even lines; running text avoids a lone last word */
 h1,h2,h3,h4,summary,.sl-dot,.need-list button,.cb-steps li,.trust b{text-wrap:balance}
 .lede,.sub,.per,.sm,.small,.s-txt{text-wrap:pretty}
 h1,h2,h3{font-family:var(--hd);font-weight:500;font-variation-settings:"SOFT" 100;margin:0;letter-spacing:-.028em;line-height:1.04}
@@ -35,14 +28,11 @@ em{font-family:var(--hd);font-style:italic;font-size:1.06em}
 .vh{position:absolute!important;width:1px!important;height:1px!important;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}
 .wrap{max-width:1440px;margin:0 auto;padding:0 var(--pad)}
 .sec{padding:0}
-/* vertical rhythm: every block in main is one --gap from the one before it, and the footer too */
 main>*+*{margin-top:var(--gap)}
 main>.factwrap{margin-top:0}
 .foot{margin-top:var(--gap)}
 .lede{color:var(--mid);font-size:19px;line-height:1.55;max-width:50ch;margin-top:20px}
 .small{font-size:15px;color:var(--mid)}
-
-/* buttons: one filled style and one outlined. Primary 54px, small 48px. */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:54px;padding:0 28px;border-radius:999px;border:1px solid var(--moss);background:var(--moss);color:#fff;font-weight:500;font-size:17px;white-space:nowrap;transition:background-color .2s,border-color .2s,color .2s}
 .btn:hover{background:var(--moss-d);border-color:var(--moss-d)}
 .btn.line{background:none;color:var(--ink);border-color:var(--ink)}
@@ -55,31 +45,22 @@ main>.factwrap{margin-top:0}
 .link{font-weight:500;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px;display:inline-flex;align-items:center;min-height:44px}
 .link:hover{color:var(--moss)}
 .stars{color:#9A6410;letter-spacing:2px}
-
-/* product photo: the white-background studio shot (photo() in mb.js). Cards use radius 20px, thumbnails smaller. */
 .ph4{position:relative;display:block;aspect-ratio:4/5;background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden}
 .ph4 img{display:block;width:100%;height:100%;object-fit:contain;transition:transform .5s var(--ease)}
-
-/* the cut-out bottle (curated spots only: hero slide 1, frankincense explorer, home lab section) */
 .bottle{position:relative;display:block;aspect-ratio:274/700;flex:none}
 .bottle img{width:100%;height:100%;object-fit:contain}
-/* a bottle standing on a photographed surface: soft shadow where it meets the ground */
 .onwall{position:relative;overflow:hidden;border-radius:20px;background:#E9E7DF url(media/surface-light.webp) center/cover}
 .onwall .bottle{position:absolute;left:50%;bottom:11%;height:72%;transform:translateX(-50%)}
 .onwall .bottle::after{content:"";position:absolute;left:-18%;right:-18%;bottom:-3.2%;height:7%;border-radius:50%;background:radial-gradient(closest-side,rgba(22,32,26,.42),transparent);z-index:-1;filter:blur(3px)}
 .onwall .bottle img{filter:drop-shadow(10px 8px 14px rgba(22,32,26,.22))}
-
-/* ---------- skip link, announcement bar, header ---------- */
 .skip{position:absolute;left:16px;top:-200px;z-index:100;display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:999px;background:#fff;color:var(--ink);font-weight:600;box-shadow:0 8px 24px rgba(16,35,26,.25)}
 .skip:focus{top:10px}
 .top{background:var(--forest);color:#fff;font-size:15px;line-height:1.45;text-align:center;padding:10px 16px}
-/* solid white (no blur): the phone menu inside is position:fixed, and a backdrop filter would trap it */
 .head{position:sticky;top:0;z-index:40;background:#fff;border-bottom:1px solid var(--line)}
 .head .row1{display:flex;align-items:center;gap:24px;height:68px}
 .logo{display:flex;align-items:center;gap:10px;flex:none;min-height:48px}
 .logo .lm{width:48px;height:48px}.logo .lw{height:24px;width:auto}
 .head svg,.drawer svg{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-/* search: a real form that GETs the live store's search (field q). Same look in the header and in the phone menu. */
 .sform{display:flex;align-items:center;gap:8px;height:52px;padding:0 3px 0 20px;border:1.5px solid var(--mid);border-radius:999px;background:#fff}
 .sform:focus-within{border-color:var(--ink);outline:2px solid var(--ink);outline-offset:2px}
 .sform input{flex:1;min-width:0;height:100%;border:0;background:none;padding:0;font:inherit;font-size:17px;color:var(--ink);outline:none}
@@ -94,7 +75,6 @@ main>.factwrap{margin-top:0}
 .hbtn:hover{background:rgba(16,35,26,.06)}
 .cart-n{display:inline-grid;place-items:center;min-width:24px;height:24px;padding:0 7px;border-radius:12px;background:var(--rose);color:#fff;font-size:13px;font-weight:700;line-height:1}
 .sbtn,.menubtn{display:none}
-/* row 2: the main nav. Buttons with a caret open a panel on click; the open one is underlined and its caret points up. */
 .hnav>.wrap>ul{list-style:none;margin:0 0 0 -14px;padding:0;display:flex;align-items:center;gap:4px;height:52px}
 .hnav>.wrap>ul>li{display:flex}
 .hnav .nb,.hnav>.wrap>ul>li>a{position:relative;display:inline-flex;align-items:center;gap:6px;height:48px;padding:0 14px;border:0;background:none;color:var(--ink);font-size:17px;font-weight:500;white-space:nowrap}
@@ -103,7 +83,6 @@ main>.factwrap{margin-top:0}
 .hnav .nb[aria-expanded=true]::after{background:var(--ink)}
 .hnav .nb svg{width:18px;height:18px;stroke-width:2;transition:transform .2s}
 .hnav .nb[aria-expanded=true] svg{transform:rotate(180deg)}
-/* the panels drop below row 2, full width; mb.js sets max-height to the bottom of the screen, and they scroll on their own */
 .mp{position:absolute;left:0;right:0;top:100%;z-index:1;background:#fff;border-top:1px solid var(--line);box-shadow:0 28px 48px -18px rgba(16,35,26,.32);overflow-y:auto;overscroll-behavior:contain;outline:none}
 .mp>.wrap{padding-top:28px;padding-bottom:36px}
 .mp ul{list-style:none;margin:0;padding:0}
@@ -115,7 +94,6 @@ main>.factwrap{margin-top:0}
 .mp-4{columns:4;column-gap:32px}.mp-3{columns:3;column-gap:32px;max-width:960px}
 .mp-4 li,.mp-3 li{break-inside:avoid}
 .mp-foot{margin-top:14px;padding-top:6px;border-top:1px solid var(--line)}
-/* phone menu: full height under the header, its own scroll; rows at least 52px, text 19px */
 .mmenu{position:fixed;left:0;right:0;bottom:0;top:var(--headh);overflow-y:auto;overscroll-behavior:contain;background:#fff;padding:16px 20px 48px;border-top:1px solid var(--line)}
 .mm{list-style:none;margin:18px 0 0;padding:0;border-top:1px solid var(--line)}
 .mm>li{border-bottom:1px solid var(--line)}
@@ -128,24 +106,19 @@ main>.factwrap{margin-top:0}
 .mm-links a{display:flex;align-items:center;gap:10px;min-height:52px;padding:6px 0;font-size:19px;line-height:1.3}
 .mm-q{margin-top:24px;font-size:17px;color:var(--mid)}
 .mm-q a{display:inline-flex;align-items:center;min-height:44px;color:var(--ink);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
-
-/* ---------- shop by need ---------- */
 .need .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:72px;align-items:start}
 .need-list{list-style:none;margin:44px 0 0;padding:0;border-top:1px solid var(--line)}
 .need-list button{display:flex;align-items:baseline;justify-content:space-between;gap:20px;width:100%;min-height:56px;padding:22px 0;background:none;border:0;border-bottom:1px solid var(--line);text-align:left;font-family:var(--hd);font-size:clamp(24px,2.2vw,32px);letter-spacing:-.012em;line-height:1.15;color:var(--mid);transition:color .25s,padding-left .35s var(--ease)}
 .need-list button{position:relative}
 .need-list button span{font:400 16px var(--tx);letter-spacing:0;color:var(--mid);opacity:0;transition:opacity .25s;white-space:nowrap}
-/* fix round 1 (VISUAL-11): the "N oils to start with" line is invisible until its need is chosen, so out of the flow it no longer
-   pushes the need's words onto a second line (it stays in the button's name for screen readers) */
 .need-list button:not([aria-selected=true]):not(.nmore) span{position:absolute;right:0}
 .need-list button:hover{color:var(--ink)}
 .need-list [aria-selected=true]{color:var(--ink);padding-left:18px;box-shadow:inset 3px 0 0 var(--leaf)}
 .need-list [aria-selected=true] span{opacity:1}
-/* "More": its sub-line always shows, under the word */
 .need-list .nmore{flex-direction:column;align-items:flex-start;gap:6px}
 .need-list .nmore span{opacity:1;white-space:normal}
 .need-view{position:sticky;top:calc(var(--headh) + 28px)}
-.need-jump{display:none;margin-top:20px}   /* fix round 1 (RIAND-04): phones only, see the 1000px block */
+.need-jump{display:none;margin-top:20px}
 .need-photo{position:relative;aspect-ratio:7/5;border-radius:20px;overflow:hidden;background:var(--forest)}
 .need-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .7s ease}
 .need-photo img.on{opacity:1}
@@ -158,22 +131,18 @@ main>.factwrap{margin-top:0}
 .need-oils b{display:block;font-family:var(--hd);font-weight:400;font-size:18.5px;line-height:1.15}
 .need-oils .m{display:block;font-size:15px;color:var(--mid);margin-top:2px}
 .need-oils a:hover b{text-decoration:underline;text-underline-offset:3px}
-/* the "More" panel: every live need collection as a large link, 3 columns (2 on small phones) */
 .need-more h3{font-size:28px}
 .need-more>p{color:var(--mid);margin-top:8px;max-width:46ch}
 .need-more ul{list-style:none;margin:24px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .need-more a{display:flex;align-items:center;justify-content:space-between;gap:10px;height:100%;min-height:56px;padding:10px 14px 10px 16px;border:1px solid rgba(16,35,26,.25);border-radius:14px;background:#fff;font-size:17px;font-weight:500;line-height:1.3;transition:border-color .2s,background-color .2s}
 .need-more a::after{content:"";flex:none;width:8px;height:8px;border-top:2px solid currentColor;border-right:2px solid currentColor;transform:rotate(45deg);opacity:.55}
 .need-more a:hover{border-color:var(--ink);background:var(--tint);text-decoration:underline;text-underline-offset:3px}
-
-/* ---------- the shelf ---------- */
 .shelf-top{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;flex-wrap:wrap;margin-bottom:44px}
 .tabs{display:flex;gap:30px;border-bottom:1px solid var(--line)}
 .tabs button{min-height:48px;background:none;border:0;padding:10px 0 12px;margin-bottom:-1px;font-size:17px;color:var(--mid);border-bottom:2px solid transparent;transition:color .2s,border-color .2s}
 .tabs button:hover{color:var(--ink)}
 .tabs [aria-selected=true]{color:var(--ink);border-color:var(--ink)}
 .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:48px 24px}
-/* a product card. The card is a size container: sizes and Add sit on one row only when the card is wide enough. */
 .pc{position:relative;display:flex;flex-direction:column;container-type:inline-size}
 .pc:hover .ph4 img{transform:scale(1.02)}
 .pc .place{position:absolute;left:12px;top:12px;font-size:14px;font-weight:600;line-height:1.3;background:var(--tint);color:var(--ink);padding:4px 11px;border-radius:999px}
@@ -184,21 +153,20 @@ main>.factwrap{margin-top:0}
 .pc .smell{font-size:16px;line-height:1.5;margin-top:10px;min-height:3em}
 .pc .for{font-size:15px;color:var(--mid);margin-top:6px}
 .pc .for b{font-weight:600;color:var(--ink)}
-.pc .buyrow{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;margin-top:auto;padding-top:16px}   /* fix round 1 (VISUAL-04): pinned to the card's foot */
+.pc .buyrow{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;margin-top:auto;padding-top:16px}
 @container (min-width:300px){.pc .buyrow{grid-template-columns:minmax(0,1fr) auto}}
 .sz{display:flex;border:1px solid rgba(16,35,26,.3);border-radius:999px;overflow:hidden}
 .sz button{flex:1;min-width:0;height:48px;border:0;border-right:1px solid var(--line);background:none;font-size:15px;transition:background-color .2s,color .2s;white-space:nowrap;padding:0 4px}
 .sz button:last-child{border-right:0}
 .sz button:hover{background:rgba(22,32,26,.06)}
-.sz button:focus-visible{outline:3px solid var(--rose);outline-offset:-3px;box-shadow:inset 0 0 0 6px #fff} /* inside the pill, so it is never clipped; the white band shows it on a dark (chosen) button, fix round 1 (ACCESS-03) */
+.sz button:focus-visible{outline:3px solid var(--rose);outline-offset:-3px;box-shadow:inset 0 0 0 6px #fff}
 .sz [aria-pressed=true]{background:var(--ink);color:var(--bone)}
 .sz [aria-pressed=true]:hover{background:var(--ink)}
 .sz button:disabled{opacity:.45;text-decoration:line-through;cursor:not-allowed}
 .pc .add{height:48px;padding:0 18px;border-radius:999px;border:1px solid var(--moss);background:var(--moss);color:#fff;font-weight:500;font-size:16px;white-space:nowrap;transition:background-color .2s;min-width:128px}
 .pc .add:hover{background:var(--moss-d)}
 .pc .add.done{background:var(--rose);border-color:var(--rose)}
-.pc .per{font-size:15px;line-height:1.5;color:var(--mid);margin-top:8px;min-height:3em}   /* two lines kept, so every buy row in a row lines up */
-/* when a shelf does not fill its last row, this tile takes the empty space and points back to the need finder */
+.pc .per{font-size:15px;line-height:1.5;color:var(--mid);margin-top:8px;min-height:3em}
 .finder{position:relative;grid-column:span var(--span,1);border-radius:20px;overflow:hidden;min-height:420px;display:flex;flex-direction:column;justify-content:flex-end;padding:32px;color:var(--bone);background:var(--forest)}
 .finder img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .finder::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,22,16,.2) 0,rgba(12,22,16,.9) 100%)}
@@ -207,8 +175,6 @@ main>.factwrap{margin-top:0}
 .finder p{margin:10px 0 22px;color:rgba(251,250,246,.88);max-width:40ch}
 .finder .btn{align-self:flex-start}
 .shelf-more{margin-top:56px;display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
-
-/* ---------- lab proof ---------- */
 .proof .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,3fr) minmax(0,4fr);gap:56px;align-items:center}
 .proof .vid{aspect-ratio:3/4;border-radius:20px}
 .report{background:var(--bone);border:1px solid var(--line);border-radius:20px;padding:28px 28px 22px}
@@ -221,8 +187,6 @@ main>.factwrap{margin-top:0}
 .report .t{grid-column:1/-1;height:4px;background:rgba(22,32,26,.1);border-radius:2px;overflow:hidden}
 .report .t i{display:block;height:100%;background:var(--leaf);width:var(--w)}
 .report .small{margin-top:12px}
-
-/* ---------- Hawaii ---------- */
 .place-sec{position:relative;min-height:760px;display:flex;align-items:flex-end;color:var(--bone);background:var(--forest);overflow:hidden}
 .place-sec>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .place-sec::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,22,16,0) 20%,rgba(12,22,16,.86) 100%),linear-gradient(90deg,rgba(12,22,16,.5) 0,rgba(12,22,16,0) 62%)}
@@ -234,8 +198,6 @@ main>.factwrap{margin-top:0}
 .nums dt{font-family:var(--hd);font-size:40px;line-height:1;color:var(--bone);font-variant-numeric:tabular-nums}
 .nums dd{margin:6px 0 0}
 .care{margin-top:40px;padding-top:20px;border-top:1px solid var(--line);font-size:15.5px;color:var(--mid);max-width:80ch}
-
-/* ---------- reviews ---------- */
 .rev-top{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
 .rev-top .score{font-size:16px;color:var(--mid)}
 .rev-top .score b{font-family:var(--hd);font-weight:400;font-size:44px;color:var(--ink);line-height:1;margin-right:12px}
@@ -245,8 +207,6 @@ main>.factwrap{margin-top:0}
 .rev p{font-family:var(--hd);font-size:23px;line-height:1.32;letter-spacing:-.008em;margin:14px 0 26px}
 .rev footer{margin-top:auto;font-size:15px;color:var(--mid)}
 .rev footer b{display:block;font-weight:500;color:var(--ink)}
-
-/* ---------- questions ---------- */
 .faq .wrap{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:72px}
 .faq details{border-top:1px solid var(--line)}
 .faq details:last-child{border-bottom:1px solid var(--line)}
@@ -255,16 +215,15 @@ main>.factwrap{margin-top:0}
 .faq summary::after{content:"";flex:none;width:14px;height:14px;background:linear-gradient(var(--ink),var(--ink)) center/100% 1.5px no-repeat,linear-gradient(var(--ink),var(--ink)) center/1.5px 100% no-repeat;transition:transform .3s var(--ease)}
 .faq details[open] summary::after{transform:rotate(45deg)}
 .faq details p{margin:0 0 26px;color:var(--mid);max-width:62ch}
-
-/* ---------- footer ---------- */
 .foot{background:var(--forest);color:#fff;padding:96px 0 0}
 .foot .join{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:end;padding-bottom:64px;border-bottom:1px solid var(--line-l)}
 .foot .join h2{max-width:15ch}
 .foot .join p{color:rgba(255,255,255,.8);margin-top:14px}
+.foot .join .join-say{color:#fff;font-weight:500}.foot .join .join-say:empty{margin:0}
 .foot form{display:flex;gap:8px}
 .foot input{flex:1;min-width:0;height:54px;border-radius:999px;border:1px solid rgba(255,255,255,.55);background:none;color:#fff;padding:0 20px;font:inherit}
 .foot input::placeholder{color:rgba(255,255,255,.75)}
-.foot .cols{display:grid;grid-template-columns:minmax(300px,1.25fr) minmax(0,4fr);gap:56px;padding:56px 0 48px}   /* fix round 1 (VISUAL-03): 300px holds the logo plate */
+.foot .cols{display:grid;grid-template-columns:minmax(300px,1.25fr) minmax(0,4fr);gap:56px;padding:56px 0 48px}
 .fnav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px}
 .foot .fh{font:600 15px/1.3 var(--tx);letter-spacing:0;color:rgba(255,255,255,.8);margin:0 0 6px}
 .foot ul{list-style:none;margin:0;padding:0}
@@ -273,17 +232,18 @@ main>.factwrap{margin-top:0}
 .foot .plate{display:inline-flex;align-items:center;gap:12px;padding:12px 20px 12px 12px;border-radius:20px;background:var(--bone);margin-bottom:22px}
 .foot .plate .lm{width:56px;height:56px}.foot .plate .lw{flex:none;height:27px;width:auto}
 .fbrand p{color:rgba(255,255,255,.8);max-width:34ch}
-.fmail{margin-top:10px}
+.fmail{margin-top:10px}.fmail.ftel{margin-top:0}
+.fbrand .fwhere{margin-top:8px;max-width:none;font-size:15px;line-height:1.55;text-wrap:balance}
 .foot .fmail a{display:inline-flex;color:#fff;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
 .fsoc{display:flex;flex-wrap:wrap;gap:0 20px;margin-top:4px}
-@media (min-width:601px){.foot .fsoc{display:grid;gap:0}.fsoc .nt{white-space:nowrap}}   /* fix round 1 (VISUAL-13): one per line, as the other columns */
-.foot .fsoc a{display:inline-flex;gap:.3em} /* "YouTube (opens in a new tab)" */
+@media (min-width:601px){.foot .fsoc{display:grid;gap:0}.fsoc .nt{white-space:nowrap}}
+.foot .fsoc a{display:inline-flex;gap:.3em}
 .fsoc .nt{color:rgba(255,255,255,.8)}
 .foot .legal{display:flex;justify-content:space-between;align-items:center;gap:6px 28px;flex-wrap:wrap;padding:14px 0 22px;border-top:1px solid var(--line-l);font-size:15px;color:rgba(255,255,255,.8)}
 .legal .lgl{display:flex;gap:24px}
 .legal a{display:inline-flex;align-items:center;min-height:44px;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
-
-/* ---------- cart drawer ---------- */
+.legal .cred{flex-basis:100%;line-height:1.6}
+.legal .cred a{display:inline;min-height:0}
 .shade{position:fixed;inset:0;z-index:60;background:rgba(12,22,16,.5);opacity:0;pointer-events:none;transition:opacity .35s}
 .drawer{position:fixed;right:0;top:0;bottom:0;z-index:61;width:min(460px,100vw);background:var(--paper);display:flex;flex-direction:column;transform:translateX(100%);transition:transform .45s var(--ease);visibility:hidden}
 .cart-open .shade{opacity:1;pointer-events:auto}.cart-open .drawer{transform:none;visibility:visible}
@@ -300,10 +260,7 @@ main>.factwrap{margin-top:0}
 .lines .ph4{border-radius:12px}
 .lines b{display:block;font-family:var(--hd);font-weight:400;font-size:20px;line-height:1.15}
 .lines .lsz{display:block;font-size:15px;color:var(--mid);margin-top:3px}
-/* a line's note (for example a blend recipe), under the name */
 .lines .note{display:block;margin-top:8px;padding:8px 12px;border-radius:10px;background:var(--tint);font-size:15px;line-height:1.5;color:var(--ink);white-space:pre-line;overflow-wrap:anywhere}
-/* fix round 1 (VISUAL-11): the note (a blend recipe) runs under the price too, so it has the line's full width and fewer lone
-   words. .ln lets its pieces sit straight in the line's grid: name, size, note (two columns wide), quantity. */
 .lines li{row-gap:0}
 .lines .ln{display:contents}
 .lines li>.ph4{grid-column:1;grid-row:1/span 4}
@@ -320,15 +277,13 @@ main>.factwrap{margin-top:0}
 .drawer .tot{display:flex;justify-content:space-between;font-size:18px;font-weight:500;margin-bottom:14px}
 .drawer footer .btn{width:100%;height:56px}
 .drawer footer .small{display:block;text-align:center;margin-top:12px}
-
-/* ---------- product page ---------- */
+.drawer footer .co-say{margin-top:12px;font-size:16px;font-weight:500;text-align:center}
+.drawer footer .co-say:empty{margin:0}
 .crumb{font-size:15px;color:var(--mid);padding:16px 0 8px}
 .crumb a{display:inline-block;padding:12px 6px;min-width:44px;text-align:center}.crumb a:hover{color:var(--ink)}
 .pdp{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:72px;align-items:start}
 .gal{position:sticky;top:calc(var(--headh) + 24px);display:grid;grid-template-columns:84px minmax(0,1fr);gap:14px}
 .thumbs{display:flex;flex-direction:column;gap:10px}
-/* fix round 1 (REQ-8): v30's gallery rules (.thumbs button on a surface photo at .7 opacity, the .stage surface photo with its
-   cut-out bottle and swap photo) were removed; the product page's white gallery is styled in pdp.css */
 .info .kind{font-size:15px;color:var(--mid)}
 .info h1{font-size:clamp(40px,4.2vw,62px);margin-top:10px;line-height:1}
 .info .latin{font-size:20px;color:var(--mid);margin-top:8px}
@@ -344,9 +299,10 @@ main>.factwrap{margin-top:0}
 .sizes button{min-height:56px;background:none;border:0;border-right:1px solid var(--line);padding:10px 4px;font-size:17px;font-weight:500;transition:background-color .2s,color .2s}
 .sizes button:last-child{border-right:0}
 .sizes button:hover{background:rgba(22,32,26,.06)}
-.sizes button:focus-visible{outline:3px solid var(--rose);outline-offset:-3px;box-shadow:inset 0 0 0 6px #fff}   /* fix round 1 (ACCESS-03), as .sz above */
+.sizes button:focus-visible{outline:3px solid var(--rose);outline-offset:-3px;box-shadow:inset 0 0 0 6px #fff}
 .sizes small{display:block;font-weight:400;font-size:15px;color:var(--mid);margin-top:1px}
 .sizes [aria-pressed=true]{background:var(--ink);color:var(--bone)}
+.sizes [aria-pressed=true]:hover{background:var(--ink)}
 .sizes [aria-pressed=true] small{color:rgba(251,250,246,.8)}
 .buy{display:grid;grid-template-columns:132px 1fr;gap:10px;margin-top:14px}
 .qty{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:58px;border:1px solid rgba(16,35,26,.3);border-radius:999px;text-align:center;font-weight:500}
@@ -357,9 +313,7 @@ main>.factwrap{margin-top:0}
 .nudge b{color:var(--ink);font-weight:500}
 .trust{list-style:none;margin:26px 0 0;padding:20px 0 0;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(3,1fr);gap:14px;font-size:15px;color:var(--mid)}
 .trust b{display:block;font-weight:500;color:var(--ink);font-size:16px}
-/* what people use it for */
 .forsec{padding:96px 8px}
-/* scent */
 .scent .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:80px;align-items:center}
 .bigprint{max-width:460px;margin:0 auto;width:100%}
 .bigprint svg{display:block;width:100%;overflow:visible}
@@ -370,18 +324,16 @@ main>.factwrap{margin-top:0}
 .sfacts{display:grid;grid-template-columns:1fr 1fr;margin-top:36px;border-top:1px solid var(--line)}
 .sfacts div{padding:18px 18px 18px 0;border-bottom:1px solid var(--line);font-size:16px;color:var(--mid)}
 .sfacts b{display:block;font-family:var(--hd);font-weight:400;font-size:23px;color:var(--ink);line-height:1.15;margin-bottom:3px}
-/* origin */
 .origin{position:relative;min-height:720px;display:flex;align-items:flex-end;color:var(--bone);background:#22303a;overflow:hidden}
 .origin>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.origin::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 18%,rgba(12,22,16,.9) 52%,rgba(12,22,16,.94) 100%)}   /* fix round 1 (ACCESS-05): near solid where the text starts */
+.origin::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 18%,rgba(12,22,16,.9) 52%,rgba(12,22,16,.94) 100%)}
 .origin .wrap{position:relative;z-index:1;width:100%;display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:56px;align-items:end;padding-bottom:64px}
 .origin h2{max-width:14ch}
 .origin dl{margin:0;font-size:16px}
 .origin dl div{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-top:1px solid var(--line-l)}
 .origin dt{color:#fff}.origin dd{margin:0;text-align:right}
-/* lab on the product page */
 .labsec .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:80px;align-items:center}
-/* compare */
+.cmp-hint{display:none}
 .cmp-wrap{overflow-x:auto;margin-top:40px}
 .cmp{width:100%;border-collapse:collapse;font-size:16px}
 .cmp th{text-align:left;font-weight:500;font-size:15px;color:var(--mid);padding:0 16px 12px 0;border-bottom:1px solid var(--ink)}
@@ -392,7 +344,6 @@ main>.factwrap{margin-top:0}
 .cmp tr.me td:first-child{padding-left:14px;box-shadow:inset 3px 0 0 var(--leaf)}
 .cmp td:last-child{text-align:right;padding-right:14px}
 .cmp .link{padding:0 6px}
-/* buy bar */
 .buybar{position:fixed;left:0;right:0;bottom:0;z-index:39;background:var(--forest);color:var(--bone);transform:translateY(100%);transition:transform .4s var(--ease)}
 .buybar.show{transform:none}
 .buybar .wrap{display:flex;align-items:center;gap:18px;height:72px}
@@ -401,21 +352,17 @@ main>.factwrap{margin-top:0}
 .buybar span{font-size:15px;color:rgba(251,250,246,.8)}
 .buybar .btn{margin-left:auto;background:var(--bone);border-color:var(--bone);color:var(--ink)}
 .buybar .btn span{color:inherit;font-size:inherit}
-
-/* ================= v25: color, the scent flower, and sections to play with ================= */
-.panel{position:relative;margin-left:20px;margin-right:20px;border-radius:28px;overflow:hidden;overflow:clip;color:#fff}   /* fix round 1 (REQ-10): clip, not a scroll container, so position:sticky works inside; hidden is the fallback for old Safari */
+.panel{position:relative;margin-left:20px;margin-right:20px;border-radius:28px;overflow:hidden;overflow:clip;color:#fff}
 .panel .wrap2{max-width:1400px;margin:0 auto;padding:96px 56px}
 .panel .lede{color:rgba(255,255,255,.86)}
-/* the scent flower: six petals, one per scent family, with the heart from Tony's logo in the middle */
 .flower{display:block;overflow:visible}
 .flower path{transition:transform .5s var(--ease)}
 .flower-l text{font:500 15px var(--tx);fill:currentColor;text-anchor:middle}
-/* first view: pick a plant, the color, the photo and the bottle change */
 .hero2{background:var(--pc);transition:--pc .7s;min-height:min(740px,calc(100vh - 140px));margin-top:16px;display:flex}
 .h-bg{position:absolute;inset:0 0 0 32%}
 .h-bg>*{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .8s}
 .h-bg>.on{opacity:1}
-.hero2::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,var(--pc) 0,var(--pc) 32%,transparent 70%),linear-gradient(0deg,rgba(0,0,0,.3),transparent 40%),linear-gradient(180deg,color-mix(in srgb,var(--pc) 70%,transparent),transparent 38%)}
+.hero2::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,var(--pc) 0,var(--pc) 32%,transparent 70%),linear-gradient(0deg,rgba(0,0,0,.3),transparent 40%);background:linear-gradient(90deg,var(--pc) 0,var(--pc) 32%,transparent 70%),linear-gradient(0deg,rgba(0,0,0,.3),transparent 40%),linear-gradient(180deg,color-mix(in srgb,var(--pc) 70%,transparent),transparent 38%)}
 .h-in{position:relative;z-index:2;width:100%;max-width:1400px;margin:0 auto;padding:64px 56px 52px;display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:40px;align-items:end}
 .h-copy h1{font-size:clamp(44px,5.5vw,88px);line-height:.96;letter-spacing:-.035em;max-width:11ch}
 .h-copy .sub{font-size:19px;line-height:1.5;max-width:40ch;margin:24px 0 38px;color:rgba(255,255,255,.92)}
@@ -431,16 +378,16 @@ main>.factwrap{margin-top:0}
 @keyframes drop{from{transform:translateY(26px);opacity:0}to{transform:none;opacity:1}}
 .h-card{background:#fff;color:var(--ink);border-radius:24px;padding:26px 26px 24px 52px;width:340px;flex:none;margin-bottom:28px;box-shadow:0 26px 60px rgba(0,0,0,.3)}
 .h-card .k{font-size:15px;font-weight:600;color:var(--pc)}
-.h-card h3{font-size:27px;margin-top:4px}
+.h-card h2{font-size:27px;margin-top:4px;letter-spacing:-.015em;line-height:1.15}
 .h-card .latin{color:var(--mid);font-size:15.5px}
 .h-card .sm{font-size:16px;margin-top:12px}
 .fl-row{display:grid;grid-template-columns:64px 1fr;gap:14px;align-items:center;margin-top:14px;padding-top:14px;border-top:1px solid var(--line);font-size:15px;color:var(--mid)}
+.fl-row svg{width:64px;height:64px}
 .go{display:flex;align-items:center;gap:18px;margin-top:18px;flex-wrap:wrap}
 .btn.done{background:var(--rose);border-color:var(--rose);color:#fff}
 .factrow{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;padding-top:36px}
 .factrow div{font-size:16px;color:var(--mid);padding-left:18px;border-left:3px solid var(--leaf)}
 .factrow b{display:block;font-family:var(--hd);font-weight:500;font-size:24px;color:var(--ink);line-height:1.15;letter-spacing:-.015em}
-/* find by scent */
 .scentlab{background:var(--forest)}
 .scentlab .wrap2{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:64px;align-items:center}
 .pflower{width:min(470px,100%);margin:20px auto 0;display:block;overflow:visible;color:#fff}
@@ -463,10 +410,8 @@ main>.factwrap{margin-top:0}
 .matches .m{font-size:15px;color:var(--mid);display:block;margin-top:2px}
 .matches .pct{display:inline-block;white-space:nowrap;font-size:15px;font-weight:600;color:var(--moss);background:#E6F2DA;border-radius:999px;padding:2px 10px;margin-bottom:6px}
 .matches .none{display:block;background:rgba(255,255,255,.08);color:#fff;padding:28px;text-align:center}
-/* card badge: each oil's flower */
 .pc .fl{position:absolute;right:12px;top:12px;width:56px;height:56px;border-radius:50%;background:#fff;display:grid;place-items:center;z-index:1;box-shadow:0 4px 14px rgba(16,35,26,.12)}
 .pc .fl svg{width:46px}
-/* seven frankincense, one at a time */
 .fx{background:var(--resin)}
 .fx .wrap2{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:56px;align-items:start}
 .fx-list{list-style:none;margin:36px 0 0;padding:0}
@@ -488,7 +433,6 @@ main>.factwrap{margin-top:0}
 .fx-view .szs{font-size:15px;color:var(--mid);margin-top:16px}
 .fx-view .use{font-size:16px;margin-top:14px}.fx-view .use b{font-weight:600}
 .fx-view .go{margin-top:auto;padding-top:22px}
-/* make a blend (the blend maker now lives on custom-blend.html; these rules are shared with blend.css) */
 .blend{background:var(--lav)}
 .blend .wrap2{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:56px;align-items:start}
 .bl-row{margin-top:30px;padding-top:22px;border-top:1px solid rgba(255,255,255,.24)}
@@ -513,36 +457,26 @@ main>.factwrap{margin-top:0}
 .place-sec.panel{min-height:700px}
 .place-sec .wrap{padding-left:56px;padding-right:56px}
 .proof .wrap{align-items:center}
-
-/* ================= v30 additions ================= */
-/* light tinted panel (reviews on home, "what people use it for" on the product page) */
 .panel.tintp{background:var(--tint);color:var(--ink)}
 .panel.tintp .lede{color:var(--mid)}
-/* four steps between the plant and your door */
 .steps-top{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;flex-wrap:wrap;margin-bottom:44px}
 .steps-top h2{max-width:16ch}.steps-top .lede{max-width:36ch}
 .steps-row{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
 .step{position:relative;aspect-ratio:3/4.2;border-radius:20px;overflow:hidden;background:var(--forest);color:#fff;display:flex;flex-direction:column;justify-content:flex-end;padding:22px}
 .step video,.step>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.step.steam video{mix-blend-mode:screen;opacity:.85} /* steam footage is shot on black: screen it over the resin photo so the card is never black */
-.step::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,22,16,0) 25%,rgba(12,22,16,.9) 60%,rgba(12,22,16,.92) 100%)}   /* fix round 1 (ACCESS-06) */
-/* from 1001 to 1180px the four cards are narrow and their words start higher (from about 40% down), so the shade is near-solid
-   from there (fix round 1, ACCESS-06; measured 4.3:1 on 'A lab reads what is in it' at 1024 before) */
+.step.steam video{mix-blend-mode:screen;opacity:.85}
+.step::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,22,16,0) 25%,rgba(12,22,16,.9) 60%,rgba(12,22,16,.92) 100%)}
 @media (min-width:1001px) and (max-width:1180px){.step::after{background:linear-gradient(180deg,rgba(12,22,16,0) 10%,rgba(12,22,16,.9) 38%,rgba(12,22,16,.92) 100%)}}
 .step>:not(video):not(img){position:relative;z-index:1}
 .step .n{position:absolute;left:16px;top:16px;display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 14px 0 5px;border-radius:999px;background:#fff;color:var(--ink);font-size:15px;font-weight:600}
 .step .n i{display:grid;place-items:center;width:27px;height:27px;border-radius:50%;background:var(--k);color:var(--ink);font-style:normal;font-size:15px}
 .step h3{font-size:24px}
 .step p{font-size:15.5px;line-height:1.45;color:#fff;margin-top:8px}
-/* product page: the buy bar never sits on top of the footer's last line */
 body[data-page=product]{padding-bottom:72px}
-
-/* ================= phone and tablet (1000px and narrower) ================= */
 @media (max-width:1000px){
   :root{--pad:20px;--gap:64px;--headh:65px}
   h2{font-size:34px}
   .lede{font-size:18px}
-  /* header: one row. Logo, then Search, Cart and Menu as icon-over-word buttons. */
   .head .row1{height:64px;gap:8px}
   .logo{gap:8px;min-width:0;flex:0 1 auto}
   .logo .lm{width:40px;height:40px;flex:none}.logo .lw{min-width:0;max-width:100%;height:auto;max-height:clamp(15px,4.6vw,21px);object-fit:contain;object-position:left center}
@@ -560,18 +494,18 @@ body[data-page=product]{padding-bottom:72px}
   .need-view{position:static}.need-how{grid-template-columns:1fr;gap:18px}.need-how h3{font-size:24px}
   .need-oils{grid-template-columns:1fr;gap:12px}.need-oils a{grid-template-columns:56px minmax(0,1fr)}
   .need-more h3{font-size:24px}
-  .need-jump{display:block}   /* fix round 1 (RIAND-04) */
+  .need-jump{display:block}
   .shelf-top{display:block;margin-bottom:28px}.tabs{margin-top:24px;gap:22px;flex-wrap:wrap}
   .grid{grid-template-columns:1fr 1fr;gap:36px 12px}.finder{grid-column:1/-1;min-height:320px;padding:22px}.finder h3{font-size:26px}
   .pc h3{font-size:21px;margin-top:12px}.pc .latin{font-size:15px}.pc .smell{font-size:15.5px}.pc .for{display:none}
   .pc .place{left:8px;top:8px;padding:3px 9px}
   .proof .vid{aspect-ratio:4/3}
   .place-sec{min-height:600px}.place-sec .wrap{padding-bottom:36px}
+  .place-sec::after{background:linear-gradient(180deg,rgba(12,22,16,0) 0,rgba(12,22,16,.35) 30%,rgba(12,22,16,.88) 62%)}
   .nums{display:grid;grid-template-columns:1fr 1fr;gap:22px 16px}.nums div{padding:0;margin:0;border:0}.nums dt{font-size:32px}
   .rev-grid{grid-template-columns:minmax(0,1fr)}
   .rev{padding:26px 0}.rev+.rev{padding-left:0;border-left:0;border-top:1px solid var(--line)}.rev p{font-size:21px}
   .faq summary{font-size:20px;padding:20px 0}
-  /* footer: brand on top, the four link columns two by two, each link at least 44px tall */
   .foot{padding-top:64px}.foot form{flex-direction:column}.foot input{flex:none}
   .foot .cols{grid-template-columns:minmax(0,1fr);gap:36px;padding:44px 0 36px}
   .fnav{grid-template-columns:1fr 1fr;gap:28px 20px}
@@ -583,7 +517,7 @@ body[data-page=product]{padding-bottom:72px}
   .trust{grid-template-columns:1fr}
   .origin{min-height:620px}.origin .wrap{padding-bottom:36px}
   .cmp{min-width:680px}
-  .buybar .wrap{height:64px;gap:12px}.buybar .wrap>div{min-width:0;flex:1}.buybar .wrap>div>span,.buybar .ph4{display:none}.buybar b{font-size:18px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.buybar .btn{flex:none;padding:0 16px}
+  .buybar .wrap{height:64px;gap:12px}.buybar .wrap>div{min-width:0;flex:1}.buybar .wrap>div>span,.buybar .ph4{display:none}.buybar b{display:block;font-size:18px;line-height:1.15;overflow:hidden}.buybar .btn{flex:none;padding:0 16px}
   .panel{margin-left:10px;margin-right:10px;border-radius:22px}.panel .wrap2{padding:48px 20px}
   .hero2{min-height:0;margin-top:10px}.h-bg{inset:42% 0 0 0}
   .hero2::before{background:linear-gradient(180deg,var(--pc) 0,var(--pc) 44%,transparent 74%),linear-gradient(0deg,rgba(0,0,0,.35),transparent 40%)}
@@ -591,7 +525,7 @@ body[data-page=product]{padding-bottom:72px}
   .h-copy h1{font-size:44px}.h-copy .sub{font-size:17px;margin:18px 0 26px}
   .h-pick button{height:48px;font-size:15.5px;padding:0 16px 0 5px}.h-pick button img{width:36px;height:36px}
   .h-stage{min-height:0}.h-stage .bottle{height:270px;margin-right:-22px}
-  .h-card{width:auto;flex:1;min-width:0;padding:18px 16px 16px 34px;margin-bottom:12px}.h-card h3{font-size:21px}.h-card .fl-row{display:none}.h-card .go .link{display:none}.h-card .btn{width:100%;padding:0 12px}
+  .h-card{width:auto;flex:1;min-width:0;padding:18px 16px 16px 34px;margin-bottom:12px}.h-card h2{font-size:21px}.h-card .fl-row{display:none}.h-card .go .link{display:none}.h-card .btn{width:100%;padding:0 12px}
   .factrow{grid-template-columns:1fr 1fr;gap:18px 12px;padding-top:26px}.factrow b{font-size:19px}.factrow div{font-size:15px;padding-left:12px}
   .scentlab .wrap2,.fx .wrap2,.blend .wrap2{grid-template-columns:minmax(0,1fr);gap:32px}
   .matches li{grid-template-columns:64px minmax(0,1fr);padding:10px 14px 14px 10px;gap:12px 14px}.matches .btn{grid-column:1/-1;width:100%}
@@ -600,7 +534,6 @@ body[data-page=product]{padding-bottom:72px}
   .bl-out{position:static;padding:22px 20px}.bl-opts button{height:56px;font-size:15.5px;padding:0 14px 0 5px}
   .place-sec .wrap{padding-left:20px;padding-right:20px}
   .pc .fl{width:42px;height:42px;right:8px;top:8px}.pc .fl svg{width:34px}
-  /* SVG labels shrink with their flower: bigger type here keeps them at 15px or more as drawn, down to 360px screens */
   .pflower text{font-size:21px}.flower-l text{font-size:16px}
   .steps-top{display:block;margin-bottom:28px}
   .steps-row{grid-template-columns:1fr 1fr;gap:10px}
@@ -611,47 +544,32 @@ body[data-page=product]{padding-bottom:72px}
   body[data-page=product]{padding-bottom:64px}
 }
 @media (max-width:600px){
-  /* fix round 1 (ACCESS-02): the two columns may shrink, and a long name wraps instead of pushing the page sideways */
   .need-more ul{grid-template-columns:repeat(2,minmax(0,1fr))}
   .need-more a{overflow-wrap:anywhere}
-  /* fix round 1 (RIAND-12, VISUAL-07): four shelf tabs do not fit one row on a phone, so they are a 2 x 2 grid of large buttons
-     (same tabs, same keys) instead of a row that leaves one alone underneath */
   #shelf .tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;border-bottom:0}
   #shelf .tabs button{margin:0;padding:10px 12px;border:1px solid rgba(16,35,26,.3);border-radius:999px;color:var(--ink);text-align:center;line-height:1.25}
   #shelf .tabs [aria-selected=true]{background:var(--ink);border-color:var(--ink);color:#fff}
-  /* fix round 1 (VISUAL-11): the lab report's name, then "GC/MS report, 2026" on its own line, on both pages (was in pdp.css) */
   .report .hd{flex-direction:column;gap:6px}
 }
-/* fix round 2 (RT1-02): from 360 to 383px the More links sit in two columns only 155 to 166px wide, so with the full padding
-   "concentration", "Inflammation" and "breastfeeding" were cut mid-word by overflow-wrap. Less padding and a smaller gap give
-   the words the same room they have at 384px, so whole words wrap and the list stays two columns. overflow-wrap stays above as
-   a safety net for a longer name. */
 @media (max-width:383px){
+  .buybar b{font-size:16px}
   .need-more a{padding:10px 10px 10px 12px;gap:6px}
 }
-/* RT2-02 (lead, 19 Dec): on phones a 132px quantity box beside Add to cart left the button too narrow for long prices
-   ($863.91, $1,380.00): the label wrapped, and at 320 to 360px it spilled out of the button. Quantity now sits on top and Add to
-   cart runs full width under it, on one line, on every phone (product and custom blend pages). Above 480px the row has room. */
 @media (max-width:480px){
   .buy{grid-template-columns:minmax(0,1fr)}
 }
-/* fix round 1 (ACCESS-02): on the narrowest phones (320px, an iPhone with Display Zoom) the round mark stands alone; the link is
-   named "Miracle Botanicals home" in mb.js, and More is one column */
 @media (max-width:359px){
   .head .logo .lw{display:none}
+  .buybar .wrap>div{display:none}.buybar .btn{flex:1;margin-left:0}
   .need-more ul{grid-template-columns:minmax(0,1fr)}
 }
-/* the phone menu and its buttons never show on desktop, even if left open while the window widened */
 @media (min-width:1001px){.mmenu,.sbtn,.menubtn{display:none!important}}
-/* fix round 1 (VISUAL-05, VISUAL-09): between 1001 and 1180px the right-hand columns are narrow, so the need finder lists its
-   oils one under another and More in two columns, and each scent match puts its Add button under the words, as on phones */
 @media (min-width:1001px) and (max-width:1180px){
   .need-oils{grid-template-columns:minmax(0,1fr);gap:12px}
   .need-more ul{grid-template-columns:repeat(2,minmax(0,1fr))}
   .matches li{grid-template-columns:64px minmax(0,1fr);gap:12px 14px;padding:10px 14px 14px 10px}
   .matches .btn{grid-column:1/-1;width:100%}
 }
-/* row 2 is tightest between 1001 and 1100: smaller gaps, same font size */
 @media (min-width:1001px) and (max-width:1100px){
   .head .row1{gap:16px}
   .hnav>.wrap>ul{gap:0;margin-left:-10px}
@@ -660,5 +578,6 @@ body[data-page=product]{padding-bottom:72px}
   .mp-cols{gap:16px 22px}
 }
 @media (prefers-reduced-motion:reduce){
-  *,*::before,*::after{animation-duration:0s!important;animation-delay:0s!important;transition-duration:0s!important;transition-delay:0s!important;scroll-behavior:auto!important}   /* 0s, not .01ms: fix round 1 (ACCESS-01) */
+  *,*::before,*::after{animation-duration:0s!important;animation-delay:0s!important;transition-duration:0s!important;transition-delay:0s!important;scroll-behavior:auto!important}
 }
+@media (max-width:700px){.cmp-hint{display:block;margin-top:10px}}

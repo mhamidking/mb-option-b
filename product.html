@@ -15,14 +15,9 @@
 </head>
 <body data-page="product">
 <main>
-
-<!-- 1. Buy -->
 <div class="wrap">
   <nav class="crumb" aria-label="Breadcrumb"><a href="index.html">Home</a> / <a href="index.html#frankincense">Frankincense</a> / Sacra</nav>
   <section class="pdp">
-    <!-- Gallery (asks 8 and 9): white photos only, no surface and no cut-out. The stage shows the photo for the chosen size
-         (pdp.js swaps it); each thumbnail has a word under it. In Shopify: each size variant has its own image, the thumbnails
-         are the product's media in order, and each caption is that image's alt text. "Oil color" is the store's clear vial photo. -->
     <div class="gal" id="gallery">
       <div class="thumbs" role="group" aria-label="Product images">
         <button type="button" aria-pressed="true" data-v="bottle"><span class="tb"><img src="media/pdp/sacra-5ml.webp" alt="" width="900" height="900"></span><span class="tl">Bottle</span></button>
@@ -37,7 +32,7 @@
       </figure>
     </div>
     <div class="info">
-      <p class="kind">Frankincense, one of seven we bottle</p>
+      <p class="kind">Frankincense, one of seven species we bottle</p>
       <h1>Frankincense Sacra</h1>
       <p class="latin"><em>Boswellia sacra</em>, Green Hojari, from Oman</p>
       <p class="rate"><span class="stars" aria-hidden="true">★★★★★</span> 5.0 <span class="small">from 23 reviews</span></p>
@@ -50,24 +45,12 @@
         <button type="button" class="addbig"><span>Add to cart</span><span data-price>$19.97</span></button>
       </div>
       <p class="nudge"></p>
-      <!-- fix round 1 (RIAND-03, VISUAL-01): the three use rows moved here from above Size, so the sizes and Add to cart sit in the
-           first view on a laptop again (v30 had them there). Trust and "About this oil" stay directly below.
-           fix round 2 (RIAND-05) and lead decision 19 Dec (RT2-01): the skin row gave our own dilution dose right above the
-           store's How to use, which says to apply 5 to 15 drops directly. This row, and the need finder's "Skin and body care"
-           tab further down (pdp.js), now point to their How to use instead, so this page gives one answer. Their text is
-           untouched. The home page's general skin line ("Always diluted ...") and the custom blend care note stay until Riand
-           says which advice the site should give. -->
       <ul class="goodfor" aria-label="What people use it for">
         <li><b>Meditation and prayer</b>Diffuse while you sit.</li>
         <li><b>Skin and body care</b><a class="link gf-a" id="gf-use" href="#a-use">See How to use below</a></li>
         <li><b>Blending</b>A base note that holds lighter oils together.</li>
       </ul>
       <ul class="trust"><li><b>Free US shipping</b>on orders of $40 or more</li><li><b>Ships in 1 to 2 days</b>from Keaau, Hawaii</li><li><b>45 day returns</b>if it is not right for you</li></ul>
-
-      <!-- About this oil (asks 10 and 11): six native <details>, all closed on load. The words are the store's own, copied
-           exactly from the live listing (_build/v31/sacra-content.json); only the summary labels and link wording are ours.
-           In Shopify each item reads the product's existing custom.* metafields (Description, Benefits, Directions, Recipes,
-           Technical Information). The video item shows only when the product has a video. -->
       <section class="about" aria-labelledby="about-h">
         <h2 id="about-h">About this oil</h2>
         <div class="about-acc">
@@ -173,8 +156,6 @@
     </div>
   </section>
 </div>
-
-<!-- 2. What people use it for -->
 <section class="panel tintp need forsec" id="need">
   <div class="wrap">
     <div>
@@ -189,8 +170,6 @@
     </div>
   </div>
 </section>
-
-<!-- 3. How it smells -->
 <section class="sec scent" id="scent-shape">
   <div class="wrap">
     <div class="bigprint"><svg viewBox="-24 -14 348 328" id="bigprint" role="img" aria-label="Scent profile of Frankincense Sacra: strongest in resin, then sweet and fresh"></svg></div>
@@ -206,8 +185,6 @@
     </div>
   </div>
 </section>
-
-<!-- 4. Where it comes from -->
 <section class="origin panel" id="origin">
   <img src="media/mb-boswellia-sacra-tree-2000.webp" alt="A Boswellia sacra tree in the desert in Oman" loading="lazy">
   <div class="wrap">
@@ -215,9 +192,6 @@
     <dl><div><dt>Plant</dt><dd><em>Boswellia sacra</em></dd></div><div><dt>Country</dt><dd>Oman</dd></div><div><dt>Part used</dt><dd>Resin</dd></div><div><dt>Method</dt><dd>Hydrodistilled</dd></div></dl>
   </div>
 </section>
-
-<!-- 5. Lab report: the 2026 GC/MS report (sacra-content.json, lab_2026). The report gives no distillation month, so none is shown.
-     Both reports are PDFs on Dropbox: they open in a new tab and say so. -->
 <section class="sec labsec" id="lab">
   <div class="wrap">
     <div>
@@ -236,17 +210,14 @@
     </div>
   </div>
 </section>
-
-<!-- 6. The other six -->
 <section class="sec" id="compare">
   <div class="wrap">
     <h2 style="max-width:18ch">How Sacra compares with the other six.</h2>
     <p class="lede">Seven species, four countries. Prices are for 5 ml.</p>
+    <p class="small cmp-hint">Swipe the table to see prices.</p>
     <div class="cmp-wrap"><table class="cmp"><thead><tr><th>Species</th><th>Grown in</th><th>How it smells</th><th>5 ml</th><th><span class="vh">Product page</span></th></tr></thead><tbody id="cmp"></tbody></table></div>
   </div>
 </section>
-
-<!-- 7. Next -->
 <section class="sec" id="also-sec">
   <div class="wrap">
     <div class="shelf-top"><div><h2>If you like Sacra, smell these next.</h2><p class="lede">Chosen because their scent sits close to this one, or pairs well with it.</p></div></div>
@@ -254,8 +225,6 @@
   </div>
 </section>
 </main>
-
-<!-- the buy bar slides up once the main Add to cart button has scrolled away. Its thumbnail is photo(P.sacra), drawn by pdp.js. -->
 <div class="buybar"><div class="wrap"><span class="bb-ph"></span><div><b>Frankincense Sacra</b> <span><span data-size>5 ml</span>, Oman</span></div><button type="button" class="btn">Add to cart, <span data-price>$19.97</span></button></div></div>
 <footer class="foot" id="foot"></footer>
 <script src="mb.js"></script>
