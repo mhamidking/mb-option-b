@@ -54,7 +54,7 @@
 .acc-b h4{margin:0;font:600 17px/1.4 var(--tx);letter-spacing:0}
 .d-fig{display:grid;grid-template-columns:150px minmax(0,1fr);gap:22px;align-items:center}
 .d-img{width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:16px}
-.pull{margin:0;padding-left:18px;border-left:3px solid var(--leaf)}
+.pull{margin:0}
 .pull blockquote{margin:0}
 .pull blockquote p{font-family:var(--hd);font-style:italic;font-size:20px;line-height:1.4;letter-spacing:-.005em}
 .pull figcaption{margin-top:10px;font-size:15px;color:var(--mid)}
