@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Your cart | Miracle Botanicals</title>
+<link rel="icon" href="media/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="media/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,400..700,0..100;1,9..144,400..700,0..100&family=Instrument+Sans:wght@400..600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="mb.css">
+<link rel="stylesheet" href="inner.css">
+</head>
+<body data-page="cart">
+<main>
+<section class="wrap ihead" id="cp">
+  <nav class="crumb" aria-label="Breadcrumb"><a href="index.html">Home</a> / Cart</nav>
+  <h1 class="ih1" id="cp-h" tabindex="-1">Your cart.</h1>
+  <p class="lede" id="cp-n"></p>
+  <div class="cartp" id="cp-full" style="margin-top:36px">
+    <div>
+      <div class="cmeter"><p id="cp-ship"></p><div class="trk"><i id="cp-trk"></i></div></div>
+      <ul class="clines" id="cp-lines"></ul>
+      <p class="vh" id="cp-say" role="status"></p>
+      <a class="linkline" href="collection.html" style="margin-top:22px">Keep shopping</a>
+    </div>
+    <aside class="csum" aria-labelledby="cs-h">
+      <h2 id="cs-h">Order summary</h2>
+      <dl>
+        <div><dt>Subtotal</dt><dd id="cp-sub"></dd></div>
+        <div><dt>US shipping</dt><dd id="cp-shipv"></dd></div>
+        <div class="tot"><dt>Total before tax</dt><dd id="cp-tot"></dd></div>
+      </dl>
+      <label class="field"><span>Note for the shop <i>(optional)</i></span><textarea name="note" rows="3"></textarea></label>
+      <button type="button" class="btn" id="cp-co">Check out</button>
+      <p class="small" id="cp-cosay" role="status">Tax and discount codes are added at checkout.</p>
+      <ul class="marks">
+        <li><b>Bottled for your order</b><span>Filled by hand in Keaau, Hawaii.</span></li>
+        <li><b>Ships in 1 to 2 business days</b><span>From our shop to the post.</span></li>
+        <li><b>45 day returns</b><span>If the scent is not for you.</span></li>
+      </ul>
+    </aside>
+  </div>
+  <div class="cempty" id="cp-empty" hidden>
+    <p class="lede">There is nothing in your cart yet.</p>
+    <a class="btn" href="collection.html">Browse the oils</a>
+    <p style="margin:18px 0 0"><a class="linkline" href="index.html#scent">Or find an oil by its scent</a></p>
+  </div>
+</section>
+<section class="wrap">
+  <div class="also-top"><h2>Best sellers not in your cart yet.</h2></div>
+  <div class="grid" id="cp-also"></div>
+</section>
+</main>
+<footer class="foot" id="foot"></footer>
+<script src="mb.js"></script>
+<script src="inner.js"></script>
+</body>
+</html>
